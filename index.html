@@ -3,804 +3,1400 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IR Study Guide & Exam Prep</title>
+    <title>IR Final Exam Hub — Study Sheets & Practice</title>
     
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
                     colors: {
-                        primary: '#1e3a8a', // Dark blue
-                        secondary: '#3b82f6', // Light blue
-                        accent: '#f59e0b', // Amber
-                        danger: '#ef4444', // Red for exam alerts
-                        background: '#f8fafc',
-                        surface: '#ffffff',
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
                     }
                 }
             }
         }
     </script>
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #334155;
-        }
-        
-        /* Tab transition styles */
-        .tab-content {
+        /* Smooth view transitions */
+        .view-panel {
             display: none;
-            animation: fadeIn 0.3s ease-in-out;
+            animation: fadeSlideIn 0.25s ease-out;
         }
-        
-        .tab-content.active {
+        .view-panel.active {
             display: block;
         }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Google Translate Widget Overrides */
-        #google_translate_element {
-            margin-top: 8px;
-        }
-        
-        .goog-te-banner-frame.skiptranslate {
-            display: none !important;
-        } 
-        body {
-            top: 0px !important; 
-        }
-
-        /* Course cards */
-        .course-card {
-            transition: all 0.2s ease;
-        }
-        .course-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Quiz buttons */
-        .quiz-option {
-            transition: all 0.2s;
-        }
-        .quiz-option:hover:not(:disabled) {
-            background-color: #e0f2fe;
-            border-color: #3b82f6;
-        }
-        .quiz-option.selected {
-            background-color: #3b82f6;
-            color: white;
-            border-color: #2563eb;
-        }
-        .quiz-option.correct {
-            background-color: #22c55e;
-            color: white;
-            border-color: #16a34a;
-        }
-        .quiz-option.wrong {
-            background-color: #ef4444;
-            color: white;
-            border-color: #dc2626;
-        }
+        /* Hide scrollbars cleanly for horizontal pills */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-background text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <header class="bg-primary text-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <i class="fa-solid fa-globe text-2xl text-accent"></i>
-                    <div class="flex flex-col">
-                        <h1 class="text-xl md:text-2xl font-bold tracking-tight leading-tight">International Relations</h1>
-                        <span class="text-xs text-blue-200 uppercase font-semibold tracking-wider">Exam Prep Hub</span>
+    <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-3">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-indigo-600 text-white flex items-center justify-center shadow-md flex-shrink-0">
+                        <i class="fa-solid fa-earth-americas text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            IR Final Exam Hub
+                        </h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            Study Sheets • MCQs • Open Cases
+                        </p>
                     </div>
                 </div>
-                
-                <!-- Google Translate Widget Container -->
-                <div id="google_translate_element" class="bg-white/10 rounded px-2 py-1 text-sm self-end sm:self-center"></div>
+
+                <!-- Right Controls: Mastery Pill + Dark Mode -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        <i class="fa-solid fa-fire text-amber-500"></i>
+                        <span id="header-progress-text">0% Reviewed</span>
+                    </div>
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 flex items-center justify-center transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
             </div>
-            
-            <!-- Tab Navigation -->
-            <nav class="flex mt-4 overflow-x-auto gap-2 pb-1 scrollbar-hide">
-                <button onclick="switchTab('courses')" id="tab-courses" class="nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-white text-primary rounded-t-lg font-bold transition-colors border-b-4 border-accent">
-                    <i class="fa-solid fa-book-open mr-2"></i> Study Notes
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex gap-2 mt-3 overflow-x-auto no-scrollbar pb-1" role="tablist">
+                <button onclick="switchView('sheets')" id="nav-sheets" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-brand-600 text-white shadow-sm">
+                    <i class="fa-solid fa-book-open"></i> Study Sheets
                 </button>
-                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-primary text-blue-100 hover:bg-blue-800 hover:text-white rounded-t-lg font-semibold transition-colors border-b-4 border-transparent">
-                    <i class="fa-solid fa-list-check mr-2"></i> Professor's Quiz
+                <button onclick="switchView('quiz')" id="nav-quiz" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="fa-solid fa-list-check"></i> MCQ & True/False
+                </button>
+                <button onclick="switchView('open')" id="nav-open" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="fa-solid fa-pen-nib"></i> Open & Mini Cases
+                </button>
+                <button onclick="switchView('cheatsheet')" id="nav-cheatsheet" class="nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="fa-solid fa-bolt"></i> Memory Tricks
                 </button>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow container mx-auto px-4 py-6 max-w-4xl">
-        
-        <!-- COURSES SECTION -->
-        <section id="courses-section" class="tab-content active">
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ======================================================== -->
+        <!-- VIEW 1: STUDY SHEETS (FICHES DE COURS)                   -->
+        <!-- ======================================================== -->
+        <section id="view-sheets" class="view-panel active space-y-6">
             
-            <!-- Professor's Warning -->
-            <div class="mb-6 bg-red-50 border-l-4 border-danger p-4 rounded-r-lg shadow-sm">
-                <div class="flex items-start">
-                    <div class="flex-shrink-0">
-                        <i class="fa-solid fa-triangle-exclamation text-danger mt-1"></i>
+            <!-- Exam Priority Banner -->
+            <div class="rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-200 dark:border-amber-800/60 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="ml-3">
-                        <h3 class="text-sm font-bold text-danger uppercase tracking-wider">Professor's Exam Guidelines</h3>
-                        <div class="mt-2 text-sm text-red-800 space-y-1">
-                            <p><strong>Exam scope:</strong> Weeks 1 to 6 (Exam postponed to Week 6).</p>
-                            <p><strong>Crucial readings:</strong> Baylis (Ch. 3,4,5,6 - Historical Context) and the London chapter on Power.</p>
-                            <p><strong>Core Quote:</strong> <em>"International relations is everything about power."</em></p>
-                        </div>
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">Final Exam Priority Focus</h2>
+                        <p class="text-sm text-amber-800 dark:text-amber-200/90 mt-1">
+                            High-scoring topics confirmed by the professor: <strong>Corporate Foreign Policy</strong>, <strong>War & Just War Theory</strong>, <strong>Realism vs. Liberalism</strong>, and <strong>IPE</strong>. All answers must be written in English.
+                        </p>
                     </div>
                 </div>
             </div>
 
-            <div class="space-y-4">
-                
-                <!-- Lesson 1 -->
-                <article class="course-card bg-surface rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <button class="w-full text-left bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between focus:outline-none focus:bg-slate-100" onclick="toggleAccordion('content-1', 'icon-1')">
-                        <h3 class="font-bold text-lg text-primary"><i class="fa-solid fa-play mr-3 text-secondary"></i>1. Introduction to IR & Actors</h3>
-                        <i id="icon-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
-                    </button>
-                    <div id="content-1" class="p-5 space-y-4 hidden">
-                        <div>
-                            <h4 class="font-bold text-secondary flex items-center mb-2"><i class="fa-solid fa-tag text-xs mr-2"></i>Core Concepts</h4>
-                            <p class="text-sm text-slate-600 mb-2">IR is not just "how countries communicate", but <strong>how and why international actors interact with each other.</strong> It is directly linked to International Business (geopolitical due diligence).</p>
-                            
-                            <div class="bg-blue-50 p-3 rounded border-l-2 border-blue-400 my-3">
-                                <p class="text-sm font-semibold text-blue-800">Definition: International Actor</p>
-                                <p class="text-xs text-blue-900 mt-1">An actor capable of influencing international relations. <strong>International actors = States + Non-state actors.</strong></p>
-                            </div>
-                            
-                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                                <li><strong>Nation-States:</strong> Primary actors (sign treaties, trade, war).</li>
-                                <li><strong>Non-State Actors:</strong> Multinational Corporations (MNCs), International Organizations, Individuals.</li>
-                            </ul>
-                        </div>
-                        
-                        <div>
-                            <h4 class="font-bold text-secondary flex items-center mb-2"><i class="fa-solid fa-layer-group text-xs mr-2"></i>Levels of Analysis</h4>
-                            <p class="text-sm text-slate-600 mb-2">To understand why a country behaves a certain way, look at three levels:</p>
-                            <ul class="list-decimal pl-5 text-sm text-slate-600 space-y-1">
-                                <li><strong>Systemic / International level:</strong> Distribution of power, alliances, system structure.</li>
-                                <li><strong>Domestic level:</strong> Political system, institutions, internal economy.</li>
-                                <li><strong>Individual level:</strong> Leaders and their decisions.</li>
-                            </ul>
-                        </div>
-                        
-                        <!-- Exam Alert Box -->
-                        <div class="bg-amber-50 p-3 rounded border border-amber-200 mt-4">
-                            <p class="text-xs font-bold text-amber-800 uppercase"><i class="fa-solid fa-thumbtack mr-1"></i> Exam Key Takeaways</p>
-                            <ul class="text-xs text-amber-900 mt-2 space-y-1 list-inside list-disc">
-                                <li><strong>Anarchy:</strong> There is no overarching global authority. It does NOT mean "total chaos".</li>
-                                <li><strong>Geopolitics:</strong> Relationship between geography, power, and political interests.</li>
-                                <li><strong>Diplomacy:</strong> A tool to shape international behavior (via aid, trade, sanctions).</li>
-                            </ul>
-                        </div>
+            <!-- Search & Category Filters -->
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="relative flex-grow max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input id="sheet-search" type="text" placeholder="Search concepts (e.g., Clausewitz, Chipman, MAD, WTO)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                </div>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar py-1" id="sheet-filters">
+                    <button onclick="filterSheets('all')" data-filter="all" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 whitespace-nowrap">All Topics</button>
+                    <button onclick="filterSheets('priority')" data-filter="priority" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-star text-amber-500 mr-1"></i>High Priority</button>
+                    <button onclick="filterSheets('cfp')" data-filter="cfp" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">Corporate FP</button>
+                    <button onclick="filterSheets('war')" data-filter="war" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">War & Ethics</button>
+                    <button onclick="filterSheets('theories')" data-filter="theories" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">Theories</button>
+                    <button onclick="filterSheets('ipe')" data-filter="ipe" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">IPE & Law/UN</button>
+                </div>
+            </div>
+
+            <!-- Study Sheets Grid (Rendered dynamically via JS) -->
+            <div id="sheets-container" class="space-y-4"></div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: MCQ & TRUE/FALSE PRACTICE                        -->
+        <!-- ======================================================== -->
+        <section id="view-quiz" class="view-panel space-y-6">
+            
+            <!-- Quiz Setup Card -->
+            <div id="quiz-setup" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <div class="text-center max-w-xl mx-auto">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
                     </div>
-                </article>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Exam-Style MCQ & True/False</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                        Test your reflexes on exact definitions, conceptual distinctions, and classic professor traps. Instant explanations included.
+                    </p>
+                </div>
 
-                <!-- Lesson 2 -->
-                <article class="course-card bg-surface rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <button class="w-full text-left bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between focus:outline-none focus:bg-slate-100" onclick="toggleAccordion('content-2', 'icon-2')">
-                        <h3 class="font-bold text-lg text-primary"><i class="fa-solid fa-landmark mr-3 text-secondary"></i>2. Historical Context & Anarchy</h3>
-                        <i id="icon-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
-                    </button>
-                    <div id="content-2" class="p-5 space-y-4 hidden">
-                        <div class="bg-red-50 p-3 rounded border-l-2 border-red-400 mb-4">
-                            <p class="text-sm font-bold text-red-800">Crucial Exam Definition: International Order</p>
-                            <p class="text-sm text-red-900 mt-1 italic">"Regularized practices of exchange among discrete political units that recognize each other to be independent."</p>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-2">Interdependence & The Security Dilemma</h4>
-                            <p class="text-sm text-slate-600 mb-2">Interaction creates <strong>Interdependence</strong> ("I have what you need. You have what I need. Let's trade!").</p>
-                            
-                            <div class="bg-slate-100 p-3 rounded text-sm text-slate-700 mb-3 border border-slate-200">
-                                <strong>Liberal Logic:</strong> Interdependence &rarr; Cooperation &rarr; Harmony of interests &rarr; Higher cost of conflict &rarr; Lower incentives for war.
-                                <br><br>
-                                <span class="text-danger font-bold"><i class="fa-solid fa-xmark"></i> Exam Trap:</span> Interdependence does <strong>NOT</strong> guarantee peace. (e.g., UK/Germany before WWI, US/China today). It only <em>reduces incentives</em>.
-                            </div>
-
-                            <div class="bg-slate-100 p-3 rounded text-sm text-slate-700 border border-slate-200">
-                                <strong>Realist Logic (Security Dilemma):</strong> State A builds power to survive &rarr; State B feels threatened and builds arms &rarr; Arms Race &rarr; Potential Conflict.
-                                <br>
-                                <em>"It's better to be Godzilla than to be Bambi."</em> (Weak states must seek powerful allies).
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-2">From Westphalia to Today</h4>
-                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                                <li><strong>Peace of Westphalia (1648):</strong> The birth of the modern Nation-State system.</li>
-                                <li><strong>System Evolution:</strong> Moved from regional orders to a global system driven by technology and globalization.</li>
-                                <li><strong>Current State:</strong> The <em>Western-led / Rules-Based / Liberal International Order</em> is currently in a systemic crisis due to multipolarization and Great Power Competition (US vs. China).</li>
-                            </ul>
-                        </div>
+                <!-- Topic Selector -->
+                <div class="mt-6 max-w-xl mx-auto">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Choose Focus Area</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="quiz-topic-grid">
+                        <button onclick="selectQuizTopic('all', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-bold text-left">
+                            <i class="fa-solid fa-layer-group block mb-1 text-sm"></i> Full Exam Mix
+                        </button>
+                        <button onclick="selectQuizTopic('cfp', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400">
+                            <i class="fa-solid fa-briefcase block mb-1 text-sm text-amber-500"></i> Corporate FP
+                        </button>
+                        <button onclick="selectQuizTopic('war', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400">
+                            <i class="fa-solid fa-shield-halved block mb-1 text-sm text-red-500"></i> War & Ethics
+                        </button>
+                        <button onclick="selectQuizTopic('theories', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400">
+                            <i class="fa-solid fa-scale-balanced block mb-1 text-sm text-indigo-500"></i> IR Theories
+                        </button>
+                        <button onclick="selectQuizTopic('ipe', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400">
+                            <i class="fa-solid fa-chart-line block mb-1 text-sm text-emerald-500"></i> IPE & Trade
+                        </button>
+                        <button onclick="selectQuizTopic('unlaw', this)" class="quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400">
+                            <i class="fa-solid fa-landmark block mb-1 text-sm text-sky-500"></i> UN & Int. Law
+                        </button>
                     </div>
-                </article>
 
-                <!-- Lesson 3 -->
-                <article class="course-card bg-surface rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <button class="w-full text-left bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between focus:outline-none focus:bg-slate-100" onclick="toggleAccordion('content-3', 'icon-3')">
-                        <h3 class="font-bold text-lg text-primary"><i class="fa-solid fa-bolt mr-3 text-secondary"></i>3. Power, Polarity & The Cold War</h3>
-                        <i id="icon-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
-                    </button>
-                    <div id="content-3" class="p-5 space-y-4 hidden">
-                        <div>
-                            <h4 class="font-bold text-secondary mb-2">Historical Milestones</h4>
-                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                                <li><strong>1919 (University of Wales):</strong> Birth of IR as a discipline. First scholars were "Idealists" trying to prevent war.</li>
-                                <li><strong>League of Nations:</strong> Failed to prevent WWII.</li>
-                                <li><strong>Treaty of Versailles (1919) & Great Depression (1929):</strong> Harsh reparations led to nationalism and WWII (Example of International Political Economy).</li>
-                                <li><strong>1945:</strong> United Nations replaces League; Bretton Woods establishes global economic governance.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-2">The Cold War & Containment</h4>
-                            <p class="text-sm text-slate-600 mb-2">During the Cold War, there was ONE global system, but TWO competing International Orders (Western vs. Communist).</p>
-                            <p class="text-sm text-slate-600 mb-2"><strong>Containment (Truman Doctrine):</strong> Strategy to prevent the expansion of an adversary's power (Communism). Rooted in Realism.</p>
-                            <p class="text-sm text-slate-600"><strong>Post-1991:</strong> Collapse of USSR led to Unipolarity (US dominance) and the expansion of the Rules-Based Order. The <em>Rise of the Rest</em> (China, India) has now created a Multipolar world.</p>
-                        </div>
-
-                        <div class="bg-blue-50 p-4 rounded-lg mt-4 border border-blue-100">
-                            <h4 class="font-bold text-primary mb-3"><i class="fa-solid fa-fist-raised mr-2"></i>The Concept of Power</h4>
-                            <p class="text-sm font-semibold text-slate-700 mb-2">Definition: The ability to influence the behavior of others.</p>
-                            <ul class="text-sm text-slate-600 space-y-2">
-                                <li>🔥 <strong>Hard Power:</strong> Influence via coercion (military, economic sanctions).</li>
-                                <li>🌊 <strong>Soft Power (J. Nye):</strong> Influence via attraction, values, culture ("lead by example").</li>
-                                <li>⚖️ <strong>Institutional Power:</strong> Shaping the rules of the game.</li>
-                                <li>📊 <strong>Relative Power vs Absolute Power:</strong> Relative power (your power <em>compared</em> to others) is what truly matters in IR.</li>
-                            </ul>
-                            <p class="text-sm font-bold text-slate-700 mt-3 border-t border-blue-200 pt-2">Polarity: How power is distributed.</p>
-                            <p class="text-xs text-slate-600">Bipolarity (Cold War) &rarr; Unipolarity (1990s) &rarr; Multipolarity (Today).</p>
-                        </div>
+                    <div class="mt-6 flex justify-center">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg shadow-brand-600/20 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-play mr-2"></i> Start Training Session
+                        </button>
                     </div>
-                </article>
+                </div>
+            </div>
 
-                <!-- Lesson 4 -->
-                <article class="course-card bg-surface rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <button class="w-full text-left bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between focus:outline-none focus:bg-slate-100" onclick="toggleAccordion('content-4', 'icon-4')">
-                        <h3 class="font-bold text-lg text-primary"><i class="fa-solid fa-dove mr-3 text-secondary"></i>4. Liberalism Theory</h3>
-                        <i id="icon-4" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
-                    </button>
-                    <div id="content-4" class="p-5 space-y-4 hidden">
-                        <p class="text-sm text-slate-600">Liberals accept that the system is anarchic, but believe this anarchy can be organized through <strong>Interdependence, Cooperation, and Institutions.</strong></p>
-                        
-                        <div class="bg-slate-100 p-3 rounded text-sm text-slate-700 border border-slate-200 font-mono">
-                            Interdependence &rarr; Shared Interests &rarr; Cooperation &rarr; International Regimes &rarr; Peace
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-1">International Regimes</h4>
-                            <p class="text-sm text-slate-600">A set of <strong>principles, norms, rules, decision-making procedures, and organizations</strong> that organize international cooperation. They help solve transnational problems (climate, economy) that single states cannot solve alone.</p>
-                            <p class="text-xs text-slate-500 mt-1 italic">Note: International law relies on State Consent. There is no world government for enforcement.</p>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-1">Democratic Peace Theory</h4>
-                            <p class="text-sm text-slate-600">Liberal democracies are less likely to go to war <strong>with each other</strong> (due to shared values and institutions). However, they can still go to war with non-democracies. <br><br><em>Exam note: This is an explanatory theory, NOT "Democracy promotion" (which is a foreign policy).</em></p>
-                        </div>
-
-                        <div class="bg-amber-50 p-3 rounded border border-amber-200 mt-2">
-                            <p class="text-xs font-bold text-amber-800 uppercase">Key Thinkers</p>
-                            <p class="text-xs text-amber-900">John Locke, Immanuel Kant, David Ricardo. <em>(Also Francis Fukuyama - "End of History", though this text is optional for the exam).</em></p>
-                        </div>
+            <!-- Active Quiz Arena -->
+            <div id="quiz-arena" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+                <!-- Progress Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-2">
+                        <span id="q-type-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">MCQ</span>
+                        <span id="q-counter" class="text-xs font-bold text-slate-500 dark:text-slate-400">Question 1 / 12</span>
                     </div>
-                </article>
-
-                <!-- Lesson 5 -->
-                <article class="course-card bg-surface rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <button class="w-full text-left bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between focus:outline-none focus:bg-slate-100" onclick="toggleAccordion('content-5', 'icon-5')">
-                        <h3 class="font-bold text-lg text-primary"><i class="fa-solid fa-chess-knight mr-3 text-secondary"></i>5. Realism Theory</h3>
-                        <i id="icon-5" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
-                    </button>
-                    <div id="content-5" class="p-5 space-y-4 hidden">
-                        <p class="text-sm text-slate-600">Developed as a critique of Idealism post-WWII. Realism is primarily concerned with the <strong>persistence of conflict and war</strong>.</p>
-                        
-                        <div class="bg-red-50 border-2 border-red-200 p-4 rounded-lg my-4 shadow-sm">
-                            <h4 class="font-extrabold text-red-800 mb-3 text-center tracking-wide">THE THREE S's OF REALISM</h4>
-                            <div class="space-y-3">
-                                <div class="bg-white p-3 rounded border border-red-100">
-                                    <span class="font-bold text-danger text-base">1. Statism</span>
-                                    <p class="text-xs text-slate-700 mt-1">States are the most important actors. Sovereignty = Ultimate internal authority + No higher external authority.</p>
-                                </div>
-                                <div class="bg-white p-3 rounded border border-red-100">
-                                    <span class="font-bold text-danger text-base">2. Survival</span>
-                                    <p class="text-xs text-slate-700 mt-1">The fundamental objective. Because of anarchy, survival cannot be guaranteed.</p>
-                                </div>
-                                <div class="bg-white p-3 rounded border border-red-100">
-                                    <span class="font-bold text-danger text-base">3. Self-Help</span>
-                                    <p class="text-xs text-slate-700 mt-1">States must build their own power to survive; they cannot rely on others.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-1">The Realist Chain of Conflict</h4>
-                            <p class="text-sm text-slate-600 mb-2">Must know this logic for the exam:</p>
-                            <div class="bg-slate-800 text-green-400 font-mono text-xs p-3 rounded overflow-x-auto whitespace-nowrap">
-                                1. Anarchy &rarr; 2. Insecurity &rarr; 3. Survival &rarr; 4. Self-help &rarr;<br> 
-                                5. Power &rarr; 6. Security Dilemma &rarr; 7. Arms Race &rarr; 8. Conflict
-                            </div>
-                        </div>
-
-                        <div>
-                            <h4 class="font-bold text-secondary mb-1">Variants of Realism (Preview)</h4>
-                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                                <li><strong>Classical Realism:</strong> Conflict is due to flawed Human Nature (Machiavelli, Hobbes, Morgenthau).</li>
-                                <li><strong>Neorealism (Structural):</strong> Conflict is due to the Anarchic System (Waltz, Mearsheimer).</li>
-                                <li><strong>Neoclassical Realism:</strong> Systemic anarchy + Domestic variables (leaders, institutions) (Zakaria).</li>
-                            </ul>
-                        </div>
+                    <div class="flex items-center gap-3">
+                        <span id="q-live-score" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Score: 0</span>
+                        <button onclick="exitQuiz()" class="text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i class="fa-solid fa-xmark mr-1"></i>Exit
+                        </button>
                     </div>
-                </article>
+                </div>
 
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+                    <div id="q-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- Question Prompt -->
+                <h3 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-6"></h3>
+
+                <!-- Options List -->
+                <div id="q-options" class="space-y-3"></div>
+
+                <!-- Instant Feedback -->
+                <div id="q-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm">
+                    <p id="q-feedback-title" class="font-bold mb-1"></p>
+                    <p id="q-feedback-body" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Next Button -->
+                <div class="mt-6 flex justify-end">
+                    <button id="q-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">
+                        Next Question <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 text-center shadow-sm">
+                <div id="res-icon" class="text-5xl mb-4"></div>
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Session Complete!</h2>
+                <p class="text-3xl font-black text-brand-600 dark:text-brand-400 my-3">
+                    <span id="res-score">0</span> / <span id="res-total">10</span>
+                </p>
+                <p id="res-msg" class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6"></p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="btn-retry-missed" onclick="retryMissedQuestions()" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
+                        <i class="fa-solid fa-rotate-left mr-2"></i>Retry Missed (<span id="missed-count">0</span>)
+                    </button>
+                    <button onclick="startQuiz()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">
+                        <i class="fa-solid fa-shuffle mr-2"></i>New Random Mix
+                    </button>
+                    <button onclick="exitQuiz()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition">
+                        Change Topic
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- QUIZ SECTION -->
-        <section id="quiz-section" class="tab-content">
-            
-            <!-- Pre-Quiz Alert -->
-            <div id="quiz-intro" class="text-center py-10 bg-white rounded-xl shadow-sm border border-slate-200">
-                <div class="inline-block bg-blue-100 p-4 rounded-full mb-4">
-                    <i class="fa-solid fa-graduation-cap text-4xl text-primary"></i>
+        <!-- ======================================================== -->
+        <!-- VIEW 3: OPEN QUESTIONS & MINI CASES                      -->
+        <!-- ======================================================== -->
+        <section id="view-open" class="view-panel space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Written Exam Practice (Open & Mini Cases)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Draft your answer in English, check the required keywords, then reveal the model answer to self-grade.
+                    </p>
                 </div>
-                <h2 class="text-2xl font-bold text-primary mb-2">The Professor's Exam Simulator</h2>
-                <p class="text-slate-500 mb-6 px-4 max-w-lg mx-auto">This quiz draws from the exact definitions, nuances, and traps highlighted in the review guide for Weeks 1-6.</p>
-                <button onclick="startQuiz()" class="bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">
-                    Start 10-Question Test
-                </button>
+                <div class="flex items-center gap-2 text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-3.5 py-2 rounded-xl flex-shrink-0">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="open-mastery-count">0 / 7 Mastered</span>
+                </div>
             </div>
 
-            <!-- Question Container -->
-            <div id="quiz-container" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 md:p-8">
-                <div class="flex justify-between items-center mb-6">
-                    <span class="text-sm font-semibold text-slate-400 uppercase tracking-wider" id="question-counter">Q 1/10</span>
-                    <div class="w-1/2 bg-slate-200 rounded-full h-2">
-                        <div id="progress-bar" class="bg-accent h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+            <!-- Open Questions List (Rendered via JS) -->
+            <div id="open-questions-container" class="space-y-5"></div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: MEMORY TRICKS & QUICK CHEAT SHEET                -->
+        <!-- ======================================================== -->
+        <section id="view-cheatsheet" class="view-panel space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Acronyms Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-brand-500"></i> Must-Know Acronyms & Tricks
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">Realism — The 3 S's:</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>S</strong>tatism, <strong>S</strong>urvival, <strong>S</strong>elf-help.</span>
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">Corporate FP — 2 Pillars (Chipman):</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>Geopolitical Due Diligence</strong> (Local, Regional, Transnational) + <strong>Corporate Diplomacy</strong>.</span>
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">WTO 6 Principles — N-O-P-C-D-E:</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>N</strong>on-discrimination, <strong>O</strong>penness, <strong>P</strong>redictable, <strong>C</strong>ompetition, <strong>D</strong>evelopment, <strong>E</strong>nvironment.</span>
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">5 Sources of Int. Law — "Tom Can Get Jam Daily":</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>T</strong>reaties, <strong>C</strong>ustomary law, <strong>G</strong>eneral principles, <strong>J</strong>udicial decisions, <strong>D</strong>octrine.</span>
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">UN Charter Key Articles:</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>Art. 2(4)</strong> = No force | <strong>Art. 2(7)</strong> = Domestic jurisdiction | <strong>Art. 41</strong> = No weapons (sanctions) | <strong>Art. 42</strong> = Weapons (force) | <strong>Art. 51</strong> = Self-defense.</span>
+                        </li>
+                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-brand-600 dark:text-brand-400">Constructivism (A-I-N) & Poststructuralism (E-D-L-R):</span>
+                            <span class="block text-slate-600 dark:text-slate-300 mt-0.5"><strong>A</strong>gency-structure, <strong>I</strong>dentity-interests, <strong>N</strong>orms | <strong>E</strong>lites &rarr; <strong>D</strong>iscourse &rarr; <strong>L</strong>anguage &rarr; <strong>R</strong>egime of truth.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Key Quotes & Organizing Principles -->
+                <div class="space-y-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-quote-left text-amber-500"></i> High-Impact Exam Quotes
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="border-l-4 border-brand-500 pl-3">
+                                <p class="italic font-medium text-slate-800 dark:text-slate-100">"War is the continuation of politics by other means."</p>
+                                <span class="text-xs text-slate-500">— Carl von Clausewitz (Politicians must retain control over the military)</span>
+                            </li>
+                            <li class="border-l-4 border-red-500 pl-3">
+                                <p class="italic font-medium text-slate-800 dark:text-slate-100">"Violence is the midwife of every old society pregnant with a new one."</p>
+                                <span class="text-xs text-slate-500">— Karl Marx (Transformative character of major wars)</span>
+                            </li>
+                            <li class="border-l-4 border-emerald-500 pl-3">
+                                <p class="italic font-medium text-slate-800 dark:text-slate-100">"Subjugating the enemy's army without fighting is the true pinnacle of excellence."</p>
+                                <span class="text-xs text-slate-500">— Sun Tzu, The Art of War</span>
+                            </li>
+                            <li class="border-l-4 border-amber-500 pl-3">
+                                <p class="italic font-medium text-slate-800 dark:text-slate-100">"Anarchy is what states make of it."</p>
+                                <span class="text-xs text-slate-500">— Alexander Wendt (Constructivism)</span>
+                            </li>
+                            <li class="border-l-4 border-purple-500 pl-3">
+                                <p class="italic font-medium text-slate-800 dark:text-slate-100">"In the anarchic world of international politics, it is better to be Godzilla than Bambi."</p>
+                                <span class="text-xs text-slate-500">— Offensive Realism (Mearsheimer)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Organizing Principles Table -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-indigo-500"></i> Organizing Principles Comparison
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">
+                                    <tr>
+                                        <th class="p-2.5 rounded-tl-lg">Theory</th>
+                                        <th class="p-2.5">Organizing Principle</th>
+                                        <th class="p-2.5 rounded-tr-lg">Main Unit</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <tr>
+                                        <td class="p-2.5 font-bold">Realism</td>
+                                        <td class="p-2.5">Anarchy (zero-sum)</td>
+                                        <td class="p-2.5">Nation-States</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">Liberalism</td>
+                                        <td class="p-2.5">Interdependence (positive-sum)</td>
+                                        <td class="p-2.5">States, IOs, NGOs, Firms</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">Marxism</td>
+                                        <td class="p-2.5">Capitalism & Class System</td>
+                                        <td class="p-2.5">Socio-economic Classes</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">Constructivism</td>
+                                        <td class="p-2.5">Shared Ideas & Norms</td>
+                                        <td class="p-2.5">Identities & Social Structures</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-
-                <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 mb-6 leading-relaxed"></h3>
-
-                <div id="options-container" class="space-y-3">
-                    <!-- Options injected via JS -->
-                </div>
-
-                <!-- Feedback Container -->
-                <div id="feedback-container" class="hidden mt-6 p-4 rounded-lg border text-sm">
-                    <p id="feedback-status" class="font-bold mb-1"></p>
-                    <p id="feedback-explanation" class="text-slate-700"></p>
-                </div>
-
-                <div class="mt-8 flex justify-end">
-                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-primary text-white font-medium py-2 px-6 rounded-lg hover:bg-blue-800 transition-colors shadow-sm">
-                        Next <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Results Screen -->
-            <div id="result-container" class="hidden text-center py-10 bg-white rounded-xl shadow-sm border border-slate-200">
-                <div id="score-icon" class="text-6xl mb-4"></div>
-                <h2 class="text-3xl font-bold text-primary mb-2">Exam Simulation Completed!</h2>
-                <p class="text-xl text-slate-600 mb-6">Your Score: <span id="final-score" class="font-bold text-accent text-3xl"></span>/10</p>
-                
-                <div id="score-message" class="text-slate-600 mb-8 max-w-md mx-auto px-4 leading-relaxed"></div>
-                
-                <button onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-8 rounded-full transition-colors mr-2">
-                    Review Notes
-                </button>
-                <button onclick="resetQuiz(true)" class="bg-primary hover:bg-blue-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 mt-2 sm:mt-0">
-                    <i class="fa-solid fa-rotate-right mr-2"></i> Retake Test
-                </button>
             </div>
         </section>
     </main>
 
-    <!-- Google Translate Script (Configured to translate to French) -->
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'fr', 
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-400 dark:text-slate-500">
+        IR Final Exam Hub • Designed for rapid mastery & written exam readiness
+    </footer>
 
-    <!-- Main Application Script -->
+    <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
     <script>
-        // Tab Management
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById('tab-courses').className = "nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-slate-100 text-slate-500 rounded-t-lg font-semibold transition-colors border-b-4 border-transparent hover:bg-slate-200 hover:text-slate-700";
-            document.getElementById('tab-quiz').className = "nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-slate-100 text-slate-500 rounded-t-lg font-semibold transition-colors border-b-4 border-transparent hover:bg-slate-200 hover:text-slate-700";
-            
-            document.getElementById(tabId + '-section').classList.add('active');
-            
-            if(tabId === 'courses') {
-                document.getElementById('tab-courses').className = "nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-white text-primary rounded-t-lg font-bold transition-colors border-b-4 border-accent shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]";
-            } else {
-                document.getElementById('tab-quiz').className = "nav-tab flex-1 whitespace-nowrap px-4 py-3 bg-primary text-white rounded-t-lg font-bold transition-colors border-b-4 border-transparent shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]";
-            }
-        }
-
-        // Accordion Management
-        function toggleAccordion(contentId, iconId) {
-            const content = document.getElementById(contentId);
-            const icon = document.getElementById(iconId);
-            
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                icon.style.transform = 'rotate(180deg)';
-                content.parentElement.classList.add('border-secondary');
-            } else {
-                content.classList.add('hidden');
-                icon.style.transform = 'rotate(0deg)';
-                content.parentElement.classList.remove('border-secondary');
-            }
-        }
-
-        // Master Question Bank based EXACTLY on the provided doc.
-        const masterQuestions = [
+        /* ==============================================================
+           1. STUDY SHEETS DATA (Comprehensive, Exam-Ready English)
+           ============================================================== */
+        const studySheets = [
             {
-                question: "According to the professor, what does 'Anarchy' mean in the international system?",
-                options: [
-                    "A state of total chaos and continuous warfare.",
-                    "The absence of an overarching global authority above states.",
-                    "A system where multinational corporations control governments.",
-                    "A temporary breakdown of diplomatic relations."
-                ],
-                correctAnswer: 1,
-                explanation: "Anarchy does NOT mean chaos. It simply means there is no global government or central authority capable of imposing its rules on all sovereign states."
+                id: 'sheet-cfp',
+                category: 'cfp',
+                priority: true,
+                icon: 'fa-briefcase',
+                color: 'amber',
+                title: '1. Corporate Foreign Policy & Geopolitical Risk',
+                subtitle: 'Chipman (2016), Rice & Zegart (2018), Farrell & Newman (2019), OECD (2024)',
+                summary: 'In a multipolar world of great power rivalry ("The Rise of the Rest"), companies shift from cost reduction to risk reduction. Multinationals must privatize elements of state foreign policy.',
+                blocks: [
+                    {
+                        heading: 'John Chipman (2016): Corporate Foreign Policy (2 Pillars)',
+                        points: [
+                            '<strong>1. Geopolitical Due Diligence:</strong> Systematically assess 3 levels of risk: <em>Local risk</em> (internal instability/regulations, e.g., Peru post-PPK or oil firms in Iraqi Kurdistan), <em>Regional risk</em> (inter-state conflicts or tariff disputes, e.g., Ecuador–Colombia), and <em>Transnational risk</em> (borderless threats like terrorism, cyberattacks, or financial crises, e.g., 2013 Algeria gas plant attack planned in Mali and launched from Libya).',
+                            '<strong>2. Corporate Diplomacy:</strong> Build broad networks with governments, economic actors, and civil society (stakeholder mapping). Project an <em>independent identity</em> rather than acting as an arm of your home state (e.g., Huawei trying to distance itself from Beijing).'
+                        ]
+                    },
+                    {
+                        heading: 'Rice & Zegart (2018): 21st-Century Risk Management',
+                        points: [
+                            '<strong>Non-State Threats & Risk Appetite:</strong> Risks also come from cyberattacks (North Korea hacking Sony), boycotts (Ritter Sport in Russia), and viral social movements (SeaWorld). Companies must define their <em>risk appetite</em> (how much uncertainty they tolerate).',
+                            '<strong>3-Step Algorithm:</strong> (1) <em>Systematic global risk monitoring</em> (predictive intelligence to anticipate crises), (2) <em>Supply chain diversification</em> (friendshoring, nearshoring, reshoring), (3) <em>Geopolitical resilience training</em> (integrating risk analysis into board-level decisions and crisis simulations).'
+                        ]
+                    },
+                    {
+                        heading: 'Weaponized Interdependence & New National Security Economy',
+                        points: [
+                            '<strong>Lee & Glosserman (2022):</strong> Companies are now geopolitical actors. Example: TotalEnergies CEO said "we do business, not politics" (2014), but was forced to cut ties with Russia in 2022. Semiconductors (Taiwan) show economic security = national security.',
+                            '<strong>Farrell & Newman (2019) — Weaponized Interdependence:</strong> States exploit global network hubs via the <em>Panopticon effect</em> (gathering strategic intelligence) and the <em>Chokepoint effect</em> (denying access to adversaries, e.g., cutting Russia off from SWIFT).',
+                            '<strong>OECD (2024) & Fertilizers Case:</strong> China\'s share of OECD strategic import dependencies rose from 4% to 15%. Manage dependence rather than abrupt decoupling: move from <em>just-in-time</em> to <em>just-in-case</em> (buffers). Fertilizer export cuts (China/Russia) spiked global food prices.'
+                        ]
+                    }
+                ]
             },
             {
-                question: "Which of the following is the professor's exact definition of 'International Order'?",
-                options: [
-                    "The balance of power achieved through military alliances.",
-                    "A set of treaties signed by the United Nations.",
-                    "Regularized practices of exchange among discrete political units that recognize each other to be independent.",
-                    "The global dominance of a single superpower."
-                ],
-                correctAnswer: 2,
-                explanation: "This is the exact definition the professor insisted on. Interaction through trade, diplomacy, and cooperation creates this order."
+                id: 'sheet-war',
+                category: 'war',
+                priority: true,
+                icon: 'fa-shield-halved',
+                color: 'red',
+                title: '2. War, Deterrence & Just War Theory',
+                subtitle: 'Baylis Chapter, Clausewitz, Sun Tzu, Waltz vs. Sagan',
+                summary: 'War is the bread and butter of IR and predates the 1648 Westphalian state. Major wars transform the international system ("Violence is the midwife of every old society pregnant with a new one" — Marx).',
+                blocks: [
+                    {
+                        heading: 'Exact Course Definition of War (3-Part Breakdown)',
+                        points: [
+                            '<strong>Definition:</strong> <em>"Organized violence between political entities for political purposes."</em>',
+                            '<strong>1. Organized violence:</strong> Structured efforts with clear hierarchies and command systems (not spontaneous fights).',
+                            '<strong>2. Between political entities:</strong> States, alliances, or non-state actors with large resources (e.g., Al-Qaeda). Includes International Armed Conflicts (state vs. state) and Non-International Armed Conflicts / civil wars.',
+                            '<strong>3. For political purposes:</strong> Territorial expansion, territorial integrity, resources, regime change (e.g., Russia\'s initial aim in Kyiv), or ideological dominance.'
+                        ]
+                    },
+                    {
+                        heading: 'Just War Theory (3 Pillars)',
+                        points: [
+                            '<strong>1. Jus ad bellum (Justice OF war — when to fight):</strong> Just cause (self-defense, stopping massacres), right/competent authority (states), right intention, last resort, reasonable hope of success, proportionality.',
+                            '<strong>2. Jus in bello (Justice IN war — how to fight):</strong> <em>Discrimination / non-combatant immunity</em> (target only combatants; protect civilians, medical/religious staff) and <em>proportionality of means</em> (minimal force; no nukes for a border skirmish).',
+                            '<strong>3. Jus post bellum (Justice AFTER war):</strong> Reasonable peace settlement, securing basic rights, prosecuting war criminals, and proportional reparations. <em>Key Example:</em> Harsh reparations in the <strong>Treaty of Versailles (1919)</strong> fueled German resentment and contributed to WWII.'
+                        ]
+                    },
+                    {
+                        heading: 'Clausewitz, Sun Tzu, RMA & Nuclear Deterrence',
+                        points: [
+                            '<strong>Clausewitz (On War):</strong> War is the <em>continuation of politics by other means</em>. Politicians must retain control over the military. Key concepts: <em>Fog of War</em> (uncertainty/imperfect info) and enemy <em>center of gravity</em>.',
+                            '<strong>Sun Tzu (The Art of War):</strong> Winning without fighting is the pinnacle of excellence; warfare relies on deception and knowing yourself and the enemy.',
+                            '<strong>RMA & Warfare Types:</strong> Conventional, Asymmetrical (non-state actors), and Cyberwarfare. The <em>Revolution in Military Affairs (RMA)</em> after 1991 turned the battlefield into a high-tech battlespace (drones, satellites, cyber).',
+                            '<strong>Deterrence & MAD:</strong> Preventing attack by threatening unacceptable costs (Mutually Assured Destruction). Proliferation debate: <strong>Kenneth Waltz</strong> ("More may be better" — caution, less miscalculation) vs. <strong>Scott Sagan</strong> ("More will be worse" — risk of nuclear accidents).'
+                        ]
+                    }
+                ]
             },
             {
-                question: "According to Liberalism, does Interdependence guarantee peace?",
-                options: [
-                    "Yes, because states will never risk economic destruction.",
-                    "Yes, it creates a Harmony of Interests that makes war impossible.",
-                    "No, it only reduces the incentives for war, but does not guarantee peace.",
-                    "No, interdependence actually increases the likelihood of war."
-                ],
-                correctAnswer: 2,
-                explanation: "EXAM TRAP: Interdependence does NOT guarantee peace. It raises the cost of conflict, lowering incentives, but geopolitics and security competition (e.g., US-China) can still override it."
+                id: 'sheet-security-ethics',
+                category: 'war',
+                priority: true,
+                icon: 'fa-hand-holding-heart',
+                color: 'rose',
+                title: '3. Human Security, Securitization, Ethics & R2P',
+                subtitle: 'UNDP (1994), Copenhagen School, Cosmopolitanism vs. Particularism, Libya (2011)',
+                summary: 'Security has expanded beyond state borders and armies to include human beings, non-military threats, and ethical dilemmas over humanitarian intervention.',
+                blocks: [
+                    {
+                        heading: 'Traditional Security vs. Human Security & Guns vs. Butter',
+                        points: [
+                            '<strong>Traditional Security:</strong> State-centric, focused on territorial sovereignty, military threats, and balance of power.',
+                            '<strong>Human Security (UNDP, 1994):</strong> People-centered: <em>"freedom from fear and freedom from want."</em> Covers 7 dimensions: Economic, Food, Health, Environmental, Personal, Community, and Political security.',
+                            '<strong>Guns vs. Butter Model:</strong> Illustrates the budgetary trade-off between defense spending and civilian development (e.g., fighter jets vs. schools).'
+                        ]
+                    },
+                    {
+                        heading: 'Securitization (Copenhagen School — Buzan)',
+                        points: [
+                            '<strong>Process:</strong> State actors frame a regular political issue as an <em>existential threat</em> to a referent object, moving it along the spectrum: <em>Non-politicized &rarr; Politicized &rarr; Securitized</em>.',
+                            '<strong>Effect:</strong> Justifies <strong>extraordinary measures</strong> beyond standard political rules (e.g., migration, COVID-19, climate change).'
+                        ]
+                    },
+                    {
+                        heading: 'International Ethics & Responsibility to Protect (R2P)',
+                        points: [
+                            '<strong>3 Ethical Schools:</strong> <em>Cosmopolitanism (Universalism)</em> = universal morality, borders are morally irrelevant (Liberalism); <em>Anti-cosmopolitanism (Particularism / Cultural Relativism)</em> = morality is local/cultural (Realism: survival > justice); <em>Pluralism</em> = balance between universal rights and local contexts.',
+                            '<strong>R2P (Coined post-Kosovo 1999; UN endorsed 2005):</strong> 4 triggers: genocide, war crimes, ethnic cleansing, crimes against humanity. 3 Pillars: (1) State protects its people, (2) International assistance, (3) Timely decisive force with UNSC authorization.',
+                            '<strong>Libya Case (2011):</strong> UNSC authorized intervention to protect civilians from Gaddafi, but Russia & China accused NATO of turning it into <em>regime change</em>. Removing Gaddafi led to civil war (2014). R2P clashes with Westphalian sovereignty.'
+                        ]
+                    }
+                ]
             },
             {
-                question: "What does the phrase 'It's better to be Godzilla than to be Bambi' illustrate in Realist theory?",
-                options: [
-                    "Environmental protection is secondary to industrial growth.",
-                    "Weak states (Bambi) should seek powerful allies to survive against threats.",
-                    "States should prioritize soft power over hard power.",
-                    "Multinational corporations are more powerful than small states."
-                ],
-                correctAnswer: 1,
-                explanation: "In an anarchic system (Security Dilemma), a weak state that cannot build its own power must rely on a 'powerful ally' to ensure its survival."
+                id: 'sheet-realism-liberalism',
+                category: 'theories',
+                priority: true,
+                icon: 'fa-scale-balanced',
+                color: 'indigo',
+                title: '4. Realism vs. Liberalism',
+                subtitle: 'The 3 S\'s, Realism Branches, Democratic Peace vs. Containment',
+                summary: 'The foundational debate of IR: Realism explains the persistence of war under anarchy, while Liberalism focuses on building a just, peaceful order through cooperation and institutions.',
+                blocks: [
+                    {
+                        heading: 'Realism: Core Elements & 3 Branches',
+                        points: [
+                            '<strong>The 3 S\'s:</strong> <em>Statism</em> (states are primary actors), <em>Survival</em> (top objective), <em>Self-help</em> (rely on your own power). Guided by <em>raison d\'état</em> and <em>Realpolitik</em>. Globalization & institutions are <em>epiphenomenal</em> (secondary to power).',
+                            '<strong>Classical Realism (Thucydides, Machiavelli, Hobbes, Morgenthau):</strong> Conflict stems from flawed, power-seeking <em>human nature</em>.',
+                            '<strong>Structural Realism / Neorealism:</strong> Conflict stems from the <em>anarchic international system</em>. <strong>Waltz</strong> (<em>Defensive realism</em>: seek security, bipolarity is most stable) vs. <strong>Mearsheimer</strong> (<em>Offensive realism</em>: maximize relative power, "better to be Godzilla than Bambi").',
+                            '<strong>Neoclassical Realism (Zakaria, Rose):</strong> Combines systemic anarchy with <em>domestic variables</em> (leaders, perceptions, state institutions).'
+                        ]
+                    },
+                    {
+                        heading: 'Liberalism: Core Assumptions & Thinkers',
+                        points: [
+                            '<strong>Core Logic:</strong> Interdependence turns anarchy into a <em>positive-sum</em> game. Focuses on <em>absolute gains</em>, international regimes ("government without government"), and human progress.',
+                            '<strong>Non-Unitary State (Keohane & Nye):</strong> States are not the only actors (IOs, MNCs, NGOs matter), nor are they unitary—foreign policy reflects domestic bureaucratic competition.',
+                            '<strong>Key Thinkers:</strong> <em>John Locke</em> (natural rights, social contract), <em>Immanuel Kant</em> (Perpetual Peace &rarr; Democratic Peace), <em>Woodrow Wilson</em> (League of Nations), <em>Francis Fukuyama</em> (The End of History, 1992).'
+                        ]
+                    },
+                    {
+                        heading: 'Doctrines Comparison (Exam Classic)',
+                        points: [
+                            '<strong>Democratic Peace Theory (Liberalism):</strong> Democracies rarely fight each other; spreading democracy expands the "zone of peace." <em>Criticism:</em> Can be hypocritical when promoted via war (e.g., Iraq 2003).',
+                            '<strong>Containment Doctrine (Realism):</strong> Rival powers (e.g., USSR) must be contained through alliances, deterrence, and balance of power. Pragmatic and survival-oriented.'
+                        ]
+                    }
+                ]
             },
             {
-                question: "What historic event in 1648 marks the development of the modern nation-state system?",
-                options: [
-                    "The Congress of Vienna",
-                    "The Treaty of Versailles",
-                    "The Peace of Westphalia",
-                    "The Bretton Woods Conference"
-                ],
-                correctAnswer: 2,
-                explanation: "The Peace of Westphalia (1648) established the concepts of state sovereignty and territorial integrity, forming the basis of the modern state system."
+                id: 'sheet-ipe',
+                category: 'ipe',
+                priority: true,
+                icon: 'fa-chart-line',
+                color: 'emerald',
+                title: '5. International Political Economy (IPE)',
+                subtitle: 'Trade Theories, Bretton Woods, WTO, Neomercantilism & Marxism',
+                summary: 'IPE examines the interaction between politics (public power/states) and economics (private power/markets) on a global scale.',
+                blocks: [
+                    {
+                        heading: '3 Traditions & Classical Trade Theories',
+                        points: [
+                            '<strong>3 Traditions:</strong> <em>Liberalism</em> (free markets = efficiency & peace), <em>Mercantilism/Realism</em> (wealth = state power, protectionism), <em>Marxism</em> (class struggle, economic base determines political superstructure).',
+                            '<strong>Adam Smith (Absolute Advantage, 1776):</strong> Export what you produce best.',
+                            '<strong>David Ricardo (Comparative Advantage):</strong> Specialize in what you produce <em>relatively</em> most efficiently (lowest opportunity cost). Proven right by the <strong>1846 repeal of the Corn Laws</strong> in the UK.',
+                            '<strong>Heckscher-Ohlin:</strong> Export goods using your abundant factors (land, labor, capital).'
+                        ]
+                    },
+                    {
+                        heading: 'Post-WWII Institutions & Today\'s Neomercantilism',
+                        points: [
+                            '<strong>Bretton Woods (1944) &rarr;</strong> <strong>IMF (1946)</strong> (financial stability, balance of payments), <strong>World Bank</strong> (development loans), <strong>GATT (1947) &rarr; WTO (1995)</strong> (trade rules: GATT, GATS, TRIPS; 6 principles: <em>N-O-P-C-D-E</em>).',
+                            '<strong>Neomercantilism Today:</strong> Security overrides efficiency. Examples: NAFTA\'s "anti-China clause", US <strong>CHIPS Act</strong> (subsidizing semiconductors despite WTO rules), G7 Critical Minerals Alliance, and <strong>Strategic Ambiguity</strong> (e.g., Peru balancing China & US).'
+                        ]
+                    },
+                    {
+                        heading: 'Marxism & Modern IPE Perspectives (Quick Review)',
+                        points: [
+                            '<strong>Marxism:</strong> Organizing principle = <em>capitalism & class system</em> (bourgeoisie vs. proletariat). <em>Historical materialism</em> = economy drives history. States & IOs are "masks" for elites. <strong>Gramsci</strong>: challenge <em>cultural hegemony</em>. <strong>Wallerstein</strong>: Core, Semi-periphery, Periphery.',
+                            '<strong>Modern IPE (Ch. 16):</strong> Constructivism (ideas shape markets), Feminism (unpaid care work ignored), Post-colonialism (wealth gap rooted in empire).'
+                        ]
+                    }
+                ]
             },
             {
-                question: "What is the core objective of the 'Containment' strategy (Truman Doctrine)?",
-                options: [
-                    "To promote global free trade and reduce tariffs.",
-                    "To prevent an adversary (like the Soviet Union) from expanding its power.",
-                    "To dismantle nuclear weapons worldwide.",
-                    "To replace the League of Nations with the UN."
-                ],
-                correctAnswer: 1,
-                explanation: "Containment is a Realist strategy aimed at stopping the spread of an adversary's influence and power, utilized extensively during the Cold War."
+                id: 'sheet-un-law',
+                category: 'ipe',
+                priority: false,
+                icon: 'fa-landmark',
+                color: 'sky',
+                title: '6. International Law & The United Nations',
+                subtitle: 'Sources of IL, ICJ, UN Charter, Security Council & SDGs',
+                summary: 'International Law provides the rules of the game; the UN is the stadium where states meet, negotiate, and balance great-power reality with universal membership.',
+                blocks: [
+                    {
+                        heading: 'International Law Essentials',
+                        points: [
+                            '<strong>5 Sources (ICJ Statute — "Tom Can Get Jam Daily"):</strong> Treaties (most important), Customary law (reiteration + obligatory nature + antiquity), General principles, Judicial decisions, Doctrine.',
+                            '<strong>Ius Cogens (Art. 53 Vienna Convention):</strong> Peremptory norms with no derogation; conflicting treaties are void.',
+                            '<strong>Public vs. Private IL & Domestic Systems:</strong> Public IL = state-to-state; Private IL = cross-border business conflicts. <em>Common law</em> (precedent, flexible, long contracts) vs. <em>Civil law</em> (codes, shorter contracts) vs. <em>Theocratic law</em> (Sharia).',
+                            '<strong>ICJ (The Hague, 1945):</strong> 15 judges (9-year terms). Handles contentious cases between states (e.g., Nicaragua v. USA, 1986) and advisory opinions.'
+                        ]
+                    },
+                    {
+                        heading: 'The United Nations (1945, 193 Members)',
+                        points: [
+                            '<strong>4 Purposes (Art. 1 — P-F-C-H):</strong> Peace & security, Friendly relations, Cooperation, Harmonizing center.',
+                            '<strong>Key Organs:</strong> <em>General Assembly</em> (193 states, 1 vote each, non-binding recommendations except budget) vs. <em>Security Council</em> (5 permanent P5 with veto + 10 elected; only organ with binding decisions; needs 9/15 votes, abstention is NOT a veto). <em>ECOSOC</em> coordinates economic & social work.',
+                            '<strong>Charter Articles:</strong> Art. 2(4) bans force; Art. 2(7) domestic jurisdiction; Art. 41 sanctions (no weapons); Art. 42 armed force; Art. 51 self-defense.',
+                            '<strong>SDGs (2015–2030):</strong> 17 universal goals, 169 targets, built on the <strong>5 Ps</strong>: People, Planet, Prosperity, Peace, Partnership.'
+                        ]
+                    }
+                ]
             },
             {
-                question: "How is 'Relative Power' defined, and why is it important?",
-                options: [
-                    "The total military budget of a state; it measures absolute strength.",
-                    "A state's power compared to the power of other actors; it determines actual influence.",
-                    "The use of culture to attract others; it replaces military force.",
-                    "Power granted by international institutions like the UN."
-                ],
-                correctAnswer: 1,
-                explanation: "In IR, absolute power matters less than Relative Power. A state's ability to influence others depends entirely on how its power stacks up against its rivals."
-            },
-            {
-                question: "Which of the following represents the 'Three S's' of Realism?",
-                options: [
-                    "Sovereignty, Society, Sanctions",
-                    "Security, Strategy, Soft-power",
-                    "Statism, Survival, Self-help",
-                    "System, Structure, Stability"
-                ],
-                correctAnswer: 2,
-                explanation: "The 3 S's are: Statism (states are primary actors), Survival (the main objective), and Self-help (states must protect themselves)."
-            },
-            {
-                question: "Which sequence correctly represents the Realist chain of conflict?",
-                options: [
-                    "Anarchy &rarr; Interdependence &rarr; Regimes &rarr; Peace",
-                    "Anarchy &rarr; Insecurity &rarr; Survival &rarr; Self-help &rarr; Security Dilemma &rarr; Arms Race",
-                    "Statism &rarr; Diplomacy &rarr; Soft Power &rarr; Hegemony",
-                    "Polarity &rarr; Containment &rarr; Unipolarity &rarr; Conflict"
-                ],
-                correctAnswer: 1,
-                explanation: "Because of Anarchy, states feel Insecure and prioritize Survival. They use Self-help to build power, causing a Security Dilemma, leading to an Arms Race and potential conflict."
-            },
-            {
-                question: "According to the Democratic Peace Theory, which statement is true?",
-                options: [
-                    "Democracies never go to war under any circumstances.",
-                    "Democracies are naturally pacifist and lack military power.",
-                    "Liberal democracies rarely go to war with EACH OTHER.",
-                    "Democracy promotion through military intervention guarantees peace."
-                ],
-                correctAnswer: 2,
-                explanation: "The theory states democracies don't fight other democracies due to shared values and institutions. However, they can and do fight non-democracies."
-            },
-            {
-                question: "What is an 'International Regime' in Liberal theory?",
-                options: [
-                    "A totalitarian government that violates human rights.",
-                    "A set of principles, norms, rules, and procedures that organize international cooperation.",
-                    "A military alliance designed to contain a rising superpower.",
-                    "The absolute dominance of a unipolar hegemon."
-                ],
-                correctAnswer: 1,
-                explanation: "Regimes (like the global environmental protection regime or nuclear non-proliferation) are mechanisms liberals believe help organize anarchy and foster cooperation."
-            },
-            {
-                question: "In the context of Levels of Analysis, examining a leader's background (e.g., Vladimir Putin as a former KGB officer) falls under which level?",
-                options: [
-                    "Systemic / International level",
-                    "Domestic level",
-                    "Individual level",
-                    "Constructivist level"
-                ],
-                correctAnswer: 2,
-                explanation: "The Individual level focuses on the psychology, beliefs, and personal histories of the decision-makers."
-            },
-            {
-                question: "According to John Mearsheimer, what is 'Latent Power'?",
-                options: [
-                    "Power derived from a country's cultural attractiveness (Soft Power).",
-                    "Hidden nuclear weapons not declared to the UN.",
-                    "Resources like population and a strong economy that can be converted into military power.",
-                    "The veto power held by the P5 in the UN Security Council."
-                ],
-                correctAnswer: 2,
-                explanation: "Latent power refers to the raw socioeconomic ingredients (wealth, population) that allow a state to build formidable military strength."
-            },
-            {
-                question: "What distinguishes Neorealism (Structural Realism) from Classical Realism?",
-                options: [
-                    "Neorealism believes human nature is inherently flawed and evil.",
-                    "Neorealism blames the anarchic structure of the international system for conflict, not human nature.",
-                    "Neorealism focuses entirely on domestic variables and public opinion.",
-                    "Neorealism believes international institutions can prevent war."
-                ],
-                correctAnswer: 1,
-                explanation: "Classical Realism (Machiavelli, Morgenthau) blames human nature. Neorealism (Waltz, Mearsheimer) blames the anarchic structure of the system."
-            },
-            {
-                question: "What does the professor mean by 'Never marry one theory'?",
-                options: [
-                    "Theories are completely useless in International Business.",
-                    "You should only use Realism because it is the most accurate.",
-                    "No single theory explains everything; each acts as a lens offering a different perspective.",
-                    "Liberalism has replaced Realism entirely."
-                ],
-                correctAnswer: 2,
-                explanation: "Theories are analytical tools. Realism explains conflict well, while Liberalism explains cooperation. You need multiple lenses to analyze IR properly."
+                id: 'sheet-other-theories',
+                category: 'theories',
+                priority: false,
+                icon: 'fa-diagram-project',
+                color: 'purple',
+                title: '7. Constructivism, Poststructuralism & Global IR',
+                subtitle: 'Theys (Bhutan), Mc Morrow (9/11), Eun (Chinese IR & Acharya)',
+                summary: 'Critical and non-traditional theories question fixed material realities, power-driven "truths," and Western dominance in IR.',
+                blocks: [
+                    {
+                        heading: 'Constructivism (A-I-N) — Sarina Theys',
+                        points: [
+                            '<strong>Core Idea:</strong> The social world is constructed; ideational structures (meanings) matter alongside material ones. <em>"Anarchy is what states make of it"</em> (Wendt: 500 British nukes scare the US less than 5 North Korean ones).',
+                            '<strong>A-I-N:</strong> <em>Agency & Structure</em> are mutually constituted; <em>Identities</em> shape <em>Interests</em>; <em>Norms</em> follow a lifecycle (Emergence &rarr; Acceptance &rarr; Internalisation).',
+                            '<strong>Bhutan Case:</strong> A weak buffer state survives and gains visibility through identity (Buddhist Kingdom) and norms (Gross National Happiness at the UN).'
+                        ]
+                    },
+                    {
+                        heading: 'Poststructuralism (E-D-L-R) & Global IR',
+                        points: [
+                            '<strong>Poststructuralism (Mc Morrow):</strong> Truth is <em>made</em>, not found. <strong>E</strong>lites use <strong>D</strong>iscourse and <strong>L</strong>anguage (<em>binary oppositions</em> like good/evil) to create a <strong>R</strong>egime of Truth (Foucault) that excludes alternatives (e.g., 9/11 media & "axis of evil"; Butler\'s <em>grievable lives</em>).',
+                            '<strong>Poststructuralism vs. Marxism (Exam Link):</strong> Poststructuralists reject Marxism as a <em>metanarrative</em> claiming absolute scientific truth, and view "bourgeoisie vs. proletariat" as a <em>binary opposition</em>.',
+                            '<strong>Global IR (Eun / Acharya):</strong> Mainstream IR is West-centric. Chinese IR (Qin = Relational, Yan = Moral realism, Zhao = Tianxia) risks <em>nativism</em>. Solution: <strong>Global IR</strong> broadens (does not discard) Western theory via <em>pluralistic universalism</em>.'
+                        ]
+                    }
+                ]
             }
         ];
 
-        let currentQuizQuestions = [];
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let hasAnswered = false;
+        /* ==============================================================
+           2. MCQ & TRUE/FALSE QUESTION BANK (24 Exam-Targeted Items)
+           ============================================================== */
+        const quizBank = [
+            // Corporate Foreign Policy
+            {
+                topic: 'cfp',
+                type: 'MCQ',
+                question: 'According to John Chipman (2016), what are the two main pillars of a Corporate Foreign Policy?',
+                options: [
+                    'Hard power and Soft power',
+                    'Geopolitical due diligence and Corporate diplomacy',
+                    'Nearshoring and Tariff maximization',
+                    'Military deterrence and Regulatory compliance'
+                ],
+                answer: 1,
+                explanation: 'Chipman argues multinationals must combine Geopolitical Due Diligence (assessing local, regional, and transnational risks) with Corporate Diplomacy (building broad stakeholder networks and an independent identity).'
+            },
+            {
+                topic: 'cfp',
+                type: 'True/False',
+                question: 'TRUE or FALSE: Under Farrell & Newman\'s "Weaponized Interdependence," the "chokepoint effect" refers to a state\'s ability to gather strategic intelligence from network hubs.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Gathering strategic information is the "Panopticon effect." The "Chokepoint effect" is denying network access to adversaries (e.g., cutting Russia off from SWIFT).'
+            },
+            {
+                topic: 'cfp',
+                type: 'MCQ',
+                question: 'Which of the following is an example of a "transnational risk" highlighted in the course slides?',
+                options: [
+                    'A sudden tax reform inside a single country',
+                    'The 2013 attack on a gas plant in Algeria, planned in Mali and executed from Libya',
+                    'A local municipal strike at a port',
+                    'A bilateral tariff increase between two neighboring countries'
+                ],
+                answer: 1,
+                explanation: 'Transnational risks are borderless threats (terrorism, cyberattacks, pandemics, financial crises). The 2013 Algeria attack crossed multiple borders.'
+            },
+            {
+                topic: 'cfp',
+                type: 'True/False',
+                question: 'TRUE or FALSE: According to the OECD (2024) study, companies should pursue abrupt decoupling and total reshoring because all trade dependence is a critical risk.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. The OECD notes that not all dependence is a risk (China\'s share of OECD strategic import dependencies is ~15%). Companies should avoid abrupt decoupling and instead manage risk via diversification and "just-in-case" buffers.'
+            },
+            {
+                topic: 'cfp',
+                type: 'MCQ',
+                question: 'In Rice & Zegart\'s (2018) framework, what is the very first concept a company must clarify before managing geopolitical risk?',
+                options: [
+                    'Its risk appetite (how much uncertainty it is willing to tolerate)',
+                    'How to lobby the UN Security Council',
+                    'How to eliminate all foreign suppliers immediately',
+                    'Its comparative advantage in agriculture'
+                ],
+                answer: 0,
+                explanation: 'Rice & Zegart stress defining "risk appetite" first, since some companies can actually find strategic opportunities in high-risk environments.'
+            },
+            // War, Security & Ethics
+            {
+                topic: 'war',
+                type: 'True/False',
+                question: 'TRUE or FALSE: According to Carl von Clausewitz, once a war begins, military generals should take full control and politicians should no longer define the goals of war.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Clausewitz argued that "war is the continuation of politics by other means." While military expertise executes operations, politicians must retain control so war serves national interests.'
+            },
+            {
+                topic: 'war',
+                type: 'MCQ',
+                question: 'In Just War Theory, which pillar focuses on non-combatant immunity and proportionality of weapons used during combat?',
+                options: [
+                    'Jus ad bellum',
+                    'Jus in bello',
+                    'Jus post bellum',
+                    'Ius cogens'
+                ],
+                answer: 1,
+                explanation: 'Jus in bello ("justice in war") governs conduct during combat: discrimination (protecting civilians/non-combatants) and proportionality of means.'
+            },
+            {
+                topic: 'war',
+                type: 'MCQ',
+                question: 'The harsh reparations imposed on Germany in the 1919 Treaty of Versailles are used in class as a prime example of failing which pillar of Just War Theory?',
+                options: [
+                    'Jus ad bellum',
+                    'Jus in bello',
+                    'Jus post bellum',
+                    'Mutual Assured Destruction'
+                ],
+                answer: 2,
+                explanation: 'Jus post bellum ("justice after war") requires reasonable peace settlements and proportional compensation. Versailles\' harsh terms fueled resentment and contributed to WWII.'
+            },
+            {
+                topic: 'war',
+                type: 'MCQ',
+                question: 'In the nuclear proliferation debate, who famously argued "More may be better" because nuclear weapons force caution and reduce miscalculation?',
+                options: [
+                    'Scott Sagan',
+                    'Kenneth Waltz',
+                    'Sun Tzu',
+                    'Barry Buzan'
+                ],
+                answer: 1,
+                explanation: 'Kenneth Waltz argued "more may be better" (deterrence induces caution), while Scott Sagan countered "more will be worse" due to the heightened risk of nuclear accidents.'
+            },
+            {
+                topic: 'war',
+                type: 'MCQ',
+                question: 'What is "Securitization" according to the Copenhagen School (Barry Buzan)?',
+                options: [
+                    'Increasing a country\'s defense budget to 5% of GDP',
+                    'Framing a regular political issue as an existential threat to justify extraordinary measures',
+                    'Deploying UN peacekeeping troops under Chapter VI',
+                    'Signing a mutual defense treaty like NATO'
+                ],
+                answer: 1,
+                explanation: 'Securitization moves an issue from routine politics to an existential security threat, allowing elites to use extraordinary measures outside normal rules (e.g., migration, COVID-19).'
+            },
+            {
+                topic: 'war',
+                type: 'True/False',
+                question: 'TRUE or FALSE: Human Security (UNDP, 1994) shifts the focus from protecting states to protecting people, summarized as "freedom from fear and freedom from want."',
+                options: ['True', 'False'],
+                answer: 0,
+                explanation: 'TRUE. Human security broadens security to 7 people-centered dimensions (economic, food, health, environmental, personal, community, political).'
+            },
+            {
+                topic: 'war',
+                type: 'MCQ',
+                question: 'Which school of International Ethics believes that all humans belong to a single moral community and that national borders are "morally irrelevant"?',
+                options: [
+                    'Particularism (Anti-cosmopolitanism)',
+                    'Cultural Relativism',
+                    'Cosmopolitanism (Universalism)',
+                    'Realpolitik'
+                ],
+                answer: 2,
+                explanation: 'Cosmopolitanism (aligned with Liberalism) argues for universal moral standards and global human rights regardless of borders.'
+            },
+            // Theories (Realism, Liberalism, Constructivism, Poststructuralism, Marxism)
+            {
+                topic: 'theories',
+                type: 'True/False',
+                question: 'TRUE or FALSE: Structural Realism (Neorealism) argues that international conflict is primarily caused by flawed, power-hungry human nature.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Flawed human nature is Classical Realism (Machiavelli, Morgenthau). Structural Realism (Waltz, Mearsheimer) blames the anarchic structure of the international system.'
+            },
+            {
+                topic: 'theories',
+                type: 'MCQ',
+                question: 'How does John Mearsheimer\'s "Offensive Realism" differ from Kenneth Waltz\'s "Defensive Realism"?',
+                options: [
+                    'Mearsheimer believes international institutions prevent war',
+                    'Mearsheimer argues states must maximize relative power to become hegemons, whereas Waltz favors moderate policies to maintain security',
+                    'Waltz focuses on domestic leaders, while Mearsheimer focuses on human nature',
+                    'Mearsheimer argues multipolarity is more stable than bipolarity'
+                ],
+                answer: 1,
+                explanation: 'Offensive realists (Mearsheimer: "better to be Godzilla than Bambi") say states must maximize power; defensive realists (Waltz) say states should pursue moderate security-seeking policies.'
+            },
+            {
+                topic: 'theories',
+                type: 'True/False',
+                question: 'TRUE or FALSE: According to Keohane & Nye (Liberalism), the state is a single, unitary, and always rational actor.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Liberals reject the unitary state assumption; foreign policy results from competition among domestic bureaucracies, interest groups, and societal actors.'
+            },
+            {
+                topic: 'theories',
+                type: 'MCQ',
+                question: 'How would a Poststructuralist critique Marxism (e.g., "bourgeoisie vs. proletariat")?',
+                options: [
+                    'By arguing Marxism ignores economic factors',
+                    'By labeling Marxism a "metanarrative" claiming absolute truth and viewing bourgeoisie vs. proletariat as a "binary opposition"',
+                    'By claiming states are the only actors that matter',
+                    'By supporting Marx\'s scientific laws of history'
+                ],
+                answer: 1,
+                explanation: 'Professor\'s exact exam link! Poststructuralists distrust universal truths/metanarratives and deconstruct binary oppositions that favor one side over another.'
+            },
+            {
+                topic: 'theories',
+                type: 'MCQ',
+                question: 'What does Alexander Wendt\'s example of 500 British nuclear weapons vs. 5 North Korean nuclear weapons demonstrate?',
+                options: [
+                    'Material military power alone determines threats',
+                    'Shared ideas and identities (friend vs. enemy) give meaning to material capabilities',
+                    'Nuclear deterrence only works in bipolar systems',
+                    'Small states cannot influence international norms'
+                ],
+                answer: 1,
+                explanation: 'Constructivism argues that ideational structures (meanings, identities) shape how material facts like weapons are perceived.'
+            },
+            // IPE
+            {
+                topic: 'ipe',
+                type: 'MCQ',
+                question: 'Which historical event in 1846 is cited in class as proving Adam Smith and David Ricardo\'s free trade theories right?',
+                options: [
+                    'The signing of the Treaty of Westphalia',
+                    'The repeal of the Corn Laws in the United Kingdom',
+                    'The Wall Street Crash',
+                    'The Bretton Woods Conference'
+                ],
+                answer: 1,
+                explanation: 'Abolishing the protectionist Corn Laws led to cheaper food, rapid industrialization, and the UK becoming the "workshop of the world."'
+            },
+            {
+                topic: 'ipe',
+                type: 'True/False',
+                question: 'TRUE or FALSE: Under David Ricardo\'s Theory of Comparative Advantage, a country that is less efficient than its trading partner at producing EVERY good cannot benefit from trade.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Comparative advantage is about RELATIVE efficiency (opportunity cost). Even a weaker country benefits by specializing in what it produces relatively best.'
+            },
+            {
+                topic: 'ipe',
+                type: 'MCQ',
+                question: 'Why did the professor criticize the idea of Peru declaring a "strategic alignment" with China while negotiating tariffs with the US?',
+                options: [
+                    'Because China is not a member of the WTO',
+                    'Because smaller powers caught in US–China rivalry should practice "strategic ambiguity" and maintain multiple alliances',
+                    'Because Peru does not export anything to the United States',
+                    'Because liberalism forbids trading with non-democracies'
+                ],
+                answer: 1,
+                explanation: 'The professor emphasized "strategic ambiguity": avoiding taking sides in a great power rivalry when both powers are vital economic partners.'
+            },
+            {
+                topic: 'ipe',
+                type: 'MCQ',
+                question: 'Which neo-Marxist thinker emphasized that the ruling class maintains power by consent through "cultural hegemony" in the superstructure?',
+                options: [
+                    'Immanuel Wallerstein',
+                    'Antonio Gramsci',
+                    'David Ricardo',
+                    'Adam Smith'
+                ],
+                answer: 1,
+                explanation: 'Antonio Gramsci ("the Marxist of the superstructure") argued that challenging capitalist ideology and cultural hegemony is essential before revolution is possible.'
+            },
+            // UN & International Law
+            {
+                topic: 'unlaw',
+                type: 'True/False',
+                question: 'TRUE or FALSE: In the UN Security Council, if a Permanent Member (P5) abstains from a vote, it counts as a veto and blocks the resolution.',
+                options: ['True', 'False'],
+                answer: 1,
+                explanation: 'FALSE. Only a "NO" vote by a P5 member is a veto. Abstaining or being absent does NOT block a resolution (as long as it gets 9/15 votes).'
+            },
+            {
+                topic: 'unlaw',
+                type: 'MCQ',
+                question: 'Which Article of the UN Charter authorizes the Security Council to use ARMED FORCE if non-military sanctions fail?',
+                options: [
+                    'Article 2(4)',
+                    'Article 41',
+                    'Article 42',
+                    'Article 51'
+                ],
+                answer: 2,
+                explanation: 'Memory trick: Art. 41 = no weapons (sanctions); Art. 42 = weapons (armed force); Art. 51 = self-defense.'
+            },
+            {
+                topic: 'unlaw',
+                type: 'MCQ',
+                question: 'According to Article 53 of the Vienna Convention on the Law of Treaties, what happens if a treaty conflicts with a "ius cogens" (peremptory) norm?',
+                options: [
+                    'The treaty overrides the norm',
+                    'The treaty is void',
+                    'The UN General Assembly must vote on it',
+                    'It only applies to Common Law countries'
+                ],
+                answer: 1,
+                explanation: 'Ius cogens norms are universally binding peremptory norms with no derogation; any conflicting treaty is automatically void.'
+            }
+        ];
 
-        // DOM Elements
-        const introScreen = document.getElementById('quiz-intro');
-        const quizContainer = document.getElementById('quiz-container');
-        const resultContainer = document.getElementById('result-container');
-        const questionCounterEl = document.getElementById('question-counter');
-        const progressBarEl = document.getElementById('progress-bar');
-        const questionTextEl = document.getElementById('question-text');
-        const optionsContainerEl = document.getElementById('options-container');
-        const feedbackContainerEl = document.getElementById('feedback-container');
-        const feedbackStatusEl = document.getElementById('feedback-status');
-        const feedbackExplanationEl = document.getElementById('feedback-explanation');
-        const nextBtnEl = document.getElementById('next-btn');
+        /* ==============================================================
+           3. OPEN QUESTIONS & MINI CASES DATA (Exam Format)
+           ============================================================== */
+        const openQuestions = [
+            {
+                id: 'open-1',
+                badge: 'HIGH PROBABILITY • 4 PTS',
+                title: 'Corporate Foreign Policy (John Chipman)',
+                prompt: 'What is Corporate Foreign Policy according to John Chipman, and why is it essential for multinational companies today? Explain its two main elements with examples.',
+                keywords: ['Multipolarity / volatility', 'Privatize foreign policy', 'Geopolitical Due Diligence (local, regional, transnational)', 'Corporate Diplomacy (networks, independent identity)'],
+                modelAnswer: 'In today\'s unstable, multipolar world marked by great power rivalry, multinational companies can no longer focus solely on cost reduction; they must prioritize risk reduction. According to John Chipman (2016), Corporate Foreign Policy means privatizing elements traditionally belonging to state foreign policy to proactively manage geopolitical risks and secure a competitive advantage. It rests on two pillars: (1) Geopolitical Due Diligence, which assesses local risks (e.g., internal instability in Peru or Iraqi Kurdistan), regional risks (e.g., Ecuador–Colombia tariff disputes), and transnational risks (e.g., borderless cyberattacks or terrorism); and (2) Corporate Diplomacy, which builds broad stakeholder networks with governments and civil society while projecting an independent corporate identity (e.g., Huawei distancing itself from Beijing).'
+            },
+            {
+                id: 'open-2',
+                badge: 'HIGH PROBABILITY • 4 PTS',
+                title: 'Definition of War & Clausewitz',
+                prompt: 'Provide the complete course definition of War and break down its three components. Then, explain what Carl von Clausewitz meant by "War is the continuation of politics by other means."',
+                keywords: ['Organized violence (command systems)', 'Political entities (states & non-state actors)', 'Political purposes (territory, regime change, resources)', 'Politicians retain control over military'],
+                modelAnswer: 'War is defined as "organized violence between political entities for political purposes." First, "organized violence" implies structured efforts with clear hierarchies and command systems, unlike spontaneous fights. Second, "between political entities" includes states, alliances, and well-resourced non-state actors (e.g., Al-Qaeda), showing that war predates the 1648 Westphalian state. Third, "for political purposes" means war is fought for rational goals such as territorial integrity, resources, ideological dominance, or regime change. This connects directly to Carl von Clausewitz\'s principle that "war is the continuation of politics by other means": war is a political instrument that must serve the national interest. While military expertise is indispensable for executing operations, politicians—not generals—must retain ultimate control.'
+            },
+            {
+                id: 'open-3',
+                badge: 'HIGH PROBABILITY • 4 PTS',
+                title: 'Just War Theory & Historical Application',
+                prompt: 'Explain the three pillars of Just War Theory. Why is the 1919 Treaty of Versailles considered a classic failure of the third pillar?',
+                keywords: ['Jus ad bellum (just cause, last resort, authority)', 'Jus in bello (discrimination, proportionality)', 'Jus post bellum (fair peace, proportional reparations)', 'Versailles -> resentment -> WWII'],
+                modelAnswer: 'Just War Theory applies moral limits to warfare through three pillars: (1) Jus ad bellum (justice of war), which sets criteria for legitimately entering war, such as just cause (self-defense or stopping massacres), competent state authority, right intention, and last resort; (2) Jus in bello (justice in war), which governs conduct during fighting through discrimination (non-combatant immunity for civilians) and proportionality of force; and (3) Jus post bellum (justice after war), which requires reasonable peace settlements, securing basic rights, prosecuting war criminals, and proportional reparations. The 1919 Treaty of Versailles is a classic failure of Jus post bellum because its excessively harsh reparations devastated Germany. Combined with the 1929 Great Depression, this fueled resentment and extreme nationalism, paving the way for World War II.'
+            },
+            {
+                id: 'open-4',
+                badge: 'MINI CASE • 4 PTS',
+                title: 'Mini Case: The "We Do Business, Not Politics" CEO',
+                prompt: 'You are hired as a Geopolitical Risk Advisor for a European tech company relying heavily on Taiwanese semiconductors and a single Chinese supplier. The CEO says: "We do business, not politics. We just want the cheapest supply chain." Using Rice & Zegart (2018), Farrell & Newman (2019), and OECD (2024), explain why this mindset is dangerous and recommend concrete steps.',
+                keywords: ['TotalEnergies / Security > Efficiency', 'Weaponized Interdependence (Chokepoint effect)', 'Rice & Zegart 3 steps (monitor, diversify, resilience)', 'OECD: just-in-case, avoid abrupt decoupling'],
+                modelAnswer: 'History proves that ignoring geopolitics is fatal—just as TotalEnergies said "we do business, not politics" in 2014 but was forced out of Russia in 2022. Under Farrell & Newman\'s "Weaponized Interdependence," relying on a single chokepoint (like Taiwan\'s semiconductors or one Chinese supplier) exposes the firm to state coercion and supply cutoffs. Following Rice & Zegart (2018), the company should: (1) define its risk appetite and build a team for systematic global risk monitoring; (2) diversify its supply chain through friendshoring or nearshoring; and (3) integrate geopolitical resilience into board-level decisions. However, following OECD (2024) evidence, we should avoid abrupt, costly decoupling and instead shift from "just-in-time" to "just-in-case" by holding strategic buffers and diversifying critical inputs.'
+            },
+            {
+                id: 'open-5',
+                badge: 'DOCTRINES • 4 PTS',
+                title: 'Realism vs. Liberalism: Containment vs. Democratic Peace',
+                prompt: 'Compare Realism and Liberalism on their organizing principles, main actors, and view of international institutions. Illustrate the difference using the Containment Doctrine and Democratic Peace Theory.',
+                keywords: ['Anarchy vs. Interdependence', 'Statism vs. Non-state actors', 'Epiphenomenal vs. Essential institutions', 'Containment (pragmatic) vs. DPT (normative + criticism)'],
+                modelAnswer: 'Realism\'s organizing principle is anarchy (zero-sum), viewing sovereign states as the only primary actors driven by survival and self-help; institutions are epiphenomenal and reflect power. Liberalism\'s organizing principle is interdependence (positive-sum), recognizing states, IOs, MNCs, and NGOs, and viewing institutions/regimes as essential for cooperation and absolute gains. This contrast appears in their doctrines: Realism\'s Containment Doctrine (e.g., Cold War) is pragmatic and survival-oriented, aiming to balance and contain rival powers via alliances and deterrence. Liberalism\'s Democratic Peace Theory is normative, arguing democracies rarely fight each other so spreading democracy expands peace—though critics note it can be hypocritical when enforced through war (e.g., Iraq 2003).'
+            },
+            {
+                id: 'open-6',
+                badge: 'IPE CASE • 4 PTS',
+                title: 'IPE & Neomercantilism: US–China Rivalry',
+                prompt: 'Why is the current US–China trade and technology rivalry (e.g., tariffs on steel, the CHIPS Act, NAFTA\'s anti-China clause) a textbook example of International Political Economy (IPE) and Neomercantilism?',
+                keywords: ['Politics + Economics intertwined', 'Economic tools for geopolitical goals', 'Security > Economic efficiency', 'Violation of WTO rules / subsidies'],
+                modelAnswer: 'IPE studies how politics and economics interact on a global scale—you cannot analyze trade without examining power and security. In the US–China rivalry, economic tools are explicitly used for geopolitical goals: the US added an "anti-China clause" to NAFTA, both Trump and Biden imposed tariffs on Chinese steel (vital for defense), and the CHIPS Act subsidizes domestic semiconductors to cut dependence on Taiwan, even though subsidies distort markets and clash with WTO rules. This reflects a return to Neomercantilism, where national security overrides economic efficiency and states actively manage trade and industrial policy to reduce strategic vulnerabilities.'
+            },
+            {
+                id: 'open-7',
+                badge: 'THEORY LINK • 4 PTS',
+                title: 'R2P, Sovereignty & The Libya Precedent',
+                prompt: 'Explain the three pillars of the Responsibility to Protect (R2P). Why does R2P remain deeply contested, especially after the 2011 intervention in Libya?',
+                keywords: ['3 Pillars (State, Assist, UNSC Force)', '4 Triggers (genocide, war crimes, ethnic cleansing, crimes vs humanity)', 'Clashes with Westphalian sovereignty / Art. 2(7)', 'Libya: civilian protection -> regime change -> distrust'],
+                modelAnswer: 'Endorsed by the UN in 2005 (after the 1999 Kosovo debate), R2P applies to four triggers (genocide, war crimes, ethnic cleansing, crimes against humanity) through three pillars: (1) every state must protect its own people; (2) the international community assists states; and (3) if peaceful means fail, the international community may take decisive action—including military force—with UN Security Council authorization. R2P is contested because it collides with Westphalian sovereignty and UN Charter Art. 2(7) (non-intervention). In Libya (2011), although the UNSC authorized force to protect civilians from Gaddafi, Russia and China accused NATO of overstepping the mandate to pursue regime change. Libya\'s subsequent collapse into civil war (2014) deepened distrust and deadlocked later UNSC responses (such as Syria).'
+            }
+        ];
 
-        // Select 10 random questions from the master bank
-        function getRandomQuestions(num) {
-            const shuffled = [...masterQuestions].sort(() => 0.5 - Math.random());
-            return shuffled.slice(0, num);
+        /* ==============================================================
+           4. STATE MANAGEMENT & LOCAL STORAGE
+           ============================================================== */
+        let reviewedSheets = new Set();
+        let masteredOpen = new Set();
+        let activeQuizTopic = 'all';
+        let currentQuizList = [];
+        let missedQuizList = [];
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        try {
+            const savedSheets = JSON.parse(localStorage.getItem('ir_reviewed_sheets') || '[]');
+            const savedOpen = JSON.parse(localStorage.getItem('ir_mastered_open') || '[]');
+            reviewedSheets = new Set(savedSheets);
+            masteredOpen = new Set(savedOpen);
+        } catch (e) {
+            console.warn('LocalStorage unavailable:', e);
         }
 
-        function startQuiz() {
-            currentQuizQuestions = getRandomQuestions(10);
-            currentQuestionIndex = 0;
-            score = 0;
-            
-            introScreen.classList.add('hidden');
-            resultContainer.classList.add('hidden');
-            quizContainer.classList.remove('hidden');
-            
-            loadQuestion();
+        function saveProgress() {
+            try {
+                localStorage.setItem('ir_reviewed_sheets', JSON.stringify([...reviewedSheets]));
+                localStorage.setItem('ir_mastered_open', JSON.stringify([...masteredOpen]));
+            } catch (e) {}
+            updateHeaderProgress();
         }
 
-        function loadQuestion() {
-            hasAnswered = false;
-            feedbackContainerEl.classList.add('hidden');
-            nextBtnEl.classList.add('hidden');
-            optionsContainerEl.innerHTML = '';
-            
-            const currentQ = currentQuizQuestions[currentQuestionIndex];
-            
-            // Update Header
-            questionCounterEl.textContent = `Question ${currentQuestionIndex + 1}/${currentQuizQuestions.length}`;
-            const progressPercentage = ((currentQuestionIndex) / currentQuizQuestions.length) * 100;
-            progressBarEl.style.width = `${progressPercentage}%`;
-            
-            // Show Question
-            questionTextEl.innerHTML = currentQ.question;
-            
-            // Render Options
-            currentQ.options.forEach((optionText, index) => {
-                const button = document.createElement('button');
-                button.className = "quiz-option w-full text-left p-4 rounded-lg border-2 border-slate-200 hover:border-secondary bg-white text-slate-700 font-medium focus:outline-none flex items-start";
-                
-                const letter = String.fromCharCode(65 + index);
-                button.innerHTML = `<span class="flex-shrink-0 inline-block w-8 h-8 bg-slate-100 text-slate-500 text-center leading-8 rounded mr-3 font-bold">${letter}</span> <span class="mt-1">${optionText}</span>`;
-                
-                button.onclick = () => selectOption(index, button);
-                optionsContainerEl.appendChild(button);
+        function updateHeaderProgress() {
+            const totalItems = studySheets.length + openQuestions.length;
+            const doneItems = reviewedSheets.size + masteredOpen.size;
+            const pct = Math.round((doneItems / totalItems) * 100);
+            document.getElementById('header-progress-text').textContent = `${pct}% Mastered`;
+            document.getElementById('open-mastery-count').textContent = `${masteredOpen.size} / ${openQuestions.length} Mastered`;
+        }
+
+        /* ==============================================================
+           5. DARK MODE & TAB NAVIGATION
+           ============================================================== */
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function initTheme() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('ir_theme'); } catch (e) {}
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            try { localStorage.setItem('ir_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+
+        function switchView(viewName) {
+            document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+            const activeBtn = document.getElementById(`nav-${viewName}`);
+            activeBtn.className = 'nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-brand-600 text-white shadow-sm';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==============================================================
+           6. STUDY SHEETS RENDERING & FILTERING
+           ============================================================== */
+        let currentSheetFilter = 'all';
+
+        function renderSheets() {
+            const container = document.getElementById('sheets-container');
+            const query = document.getElementById('sheet-search').value.trim().toLowerCase();
+            container.innerHTML = '';
+
+            const filtered = studySheets.filter(sheet => {
+                const matchesFilter =
+                    currentSheetFilter === 'all' ||
+                    (currentSheetFilter === 'priority' && sheet.priority) ||
+                    sheet.category === currentSheetFilter;
+
+                if (!matchesFilter) return false;
+                if (!query) return true;
+
+                const blob = (sheet.title + ' ' + sheet.subtitle + ' ' + sheet.summary + ' ' +
+                    sheet.blocks.map(b => b.heading + ' ' + b.points.join(' ')).join(' ')).toLowerCase();
+                return blob.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">No study sheets match "${query}".</div>`;
+                return;
+            }
+
+            filtered.forEach((sheet, idx) => {
+                const isReviewed = reviewedSheets.has(sheet.id);
+                const isOpenByDefault = idx === 0 && !query;
+                const card = document.createElement('article');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all';
+
+                const priorityBadge = sheet.priority
+                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Priority</span>`
+                    : '';
+
+                const blocksHtml = sheet.blocks.map(block => `
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                        <h4 class="text-sm font-bold text-brand-700 dark:text-brand-400 mb-2">${block.heading}</h4>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            ${block.points.map(pt => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>${pt}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition" onclick="toggleSheetBody('${sheet.id}')">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid ${sheet.icon}"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${sheet.title}</h3>
+                                    ${priorityBadge}
+                                    ${isReviewed ? '<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check-double"></i></span>' : ''}
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${sheet.subtitle}</p>
+                            </div>
+                        </div>
+                        <i id="chevron-${sheet.id}" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 ${isOpenByDefault ? 'rotate-180' : ''}"></i>
+                    </div>
+                    <div id="body-${sheet.id}" class="${isOpenByDefault ? '' : 'hidden'} px-4 sm:px-6 pb-5 space-y-4">
+                        <div class="p-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/50 text-sm text-slate-700 dark:text-slate-200 font-medium">
+                            <strong class="text-brand-700 dark:text-brand-300">Big Picture:</strong> ${sheet.summary}
+                        </div>
+                        ${blocksHtml}
+                        <div class="pt-3 flex justify-end">
+                            <button onclick="toggleSheetReviewed('${sheet.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${isReviewed ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700'}">
+                                <i class="fa-solid ${isReviewed ? 'fa-circle-check' : 'fa-regular fa-circle'}"></i>
+                                ${isReviewed ? 'Reviewed' : 'Mark as Reviewed'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
             });
         }
 
-        function selectOption(selectedIndex, buttonElement) {
-            if (hasAnswered) return; 
-            hasAnswered = true;
-            
-            const currentQ = currentQuizQuestions[currentQuestionIndex];
-            const isCorrect = selectedIndex === currentQ.correctAnswer;
-            const allButtons = optionsContainerEl.querySelectorAll('button');
-            
-            // Disable all buttons
-            allButtons.forEach(btn => {
-                btn.classList.remove('hover:border-secondary');
-                btn.style.cursor = 'default';
+        function toggleSheetBody(id) {
+            const body = document.getElementById(`body-${id}`);
+            const chev = document.getElementById(`chevron-${id}`);
+            body.classList.toggle('hidden');
+            chev.classList.toggle('rotate-180');
+        }
+
+        function toggleSheetReviewed(id) {
+            if (reviewedSheets.has(id)) reviewedSheets.delete(id);
+            else reviewedSheets.add(id);
+            saveProgress();
+            renderSheets();
+        }
+
+        function filterSheets(filter) {
+            currentSheetFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 whitespace-nowrap';
+                } else {
+                    btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap';
+                }
             });
-            
-            // Handle Correct/Incorrect Styling
+            renderSheets();
+        }
+
+        document.getElementById('sheet-search').addEventListener('input', renderSheets);
+
+        /* ==============================================================
+           7. MCQ & TRUE/FALSE QUIZ ENGINE
+           ============================================================== */
+        function selectQuizTopic(topic, btnEl) {
+            activeQuizTopic = topic;
+            document.querySelectorAll('.quiz-topic-btn').forEach(b => {
+                b.className = 'quiz-topic-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold text-left hover:border-brand-400';
+            });
+            btnEl.className = 'quiz-topic-btn p-3 rounded-xl border-2 border-brand-600 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-bold text-left';
+        }
+
+        function startQuiz(customList = null) {
+            if (customList) {
+                currentQuizList = [...customList].sort(() => Math.random() - 0.5);
+            } else {
+                const pool = activeQuizTopic === 'all'
+                    ? quizBank
+                    : quizBank.filter(q => q.topic === activeQuizTopic);
+                const shuffled = [...pool].sort(() => Math.random() - 0.5);
+                currentQuizList = activeQuizTopic === 'all' ? shuffled.slice(0, 12) : shuffled;
+            }
+
+            missedQuizList = [];
+            qIndex = 0;
+            qScore = 0;
+
+            document.getElementById('quiz-setup').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-arena').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            qAnswered = false;
+            const q = currentQuizList[qIndex];
+            document.getElementById('q-type-badge').textContent = q.type;
+            document.getElementById('q-counter').textContent = `Question ${qIndex + 1} / ${currentQuizList.length}`;
+            document.getElementById('q-live-score').textContent = `Score: ${qScore}`;
+            document.getElementById('q-progress-bar').style.width = `${(qIndex / currentQuizList.length) * 100}%`;
+            document.getElementById('q-text').textContent = q.question;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-slate-800 text-sm font-medium text-slate-800 dark:text-slate-100 transition flex items-start gap-3';
+                const label = q.type === 'True/False' ? (i === 0 ? 'T' : 'F') : String.fromCharCode(65 + i);
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-bold text-xs flex items-center justify-center flex-shrink-0">${label}</span>
+                    <span class="pt-0.5">${opt}</span>
+                `;
+                btn.onclick = () => handleQuizAnswer(i, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIdx, btnEl) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const q = currentQuizList[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            const allBtns = document.getElementById('q-options').querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('q-feedback');
+            const fbTitle = document.getElementById('q-feedback-title');
+            const fbBody = document.getElementById('q-feedback-body');
+
             if (isCorrect) {
-                score++;
-                buttonElement.classList.add('correct');
-                buttonElement.querySelector('span').classList.replace('bg-slate-100', 'bg-white/20');
-                buttonElement.querySelector('span').classList.replace('text-slate-500', 'text-white');
-                
-                feedbackStatusEl.innerHTML = '<i class="fa-solid fa-circle-check text-green-600 mr-2"></i> Correct!';
-                feedbackStatusEl.className = "font-bold mb-1 text-green-700";
-                feedbackContainerEl.className = "mt-6 p-4 rounded-lg border bg-green-50 border-green-200 text-sm animation-fadeIn";
+                qScore++;
+                btnEl.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-sm font-bold text-emerald-900 dark:text-emerald-200 flex items-start gap-3';
+                fb.className = 'mt-6 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-sm';
+                fbTitle.className = 'font-bold text-emerald-700 dark:text-emerald-300 mb-1';
+                fbTitle.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i>Correct!';
             } else {
-                buttonElement.classList.add('wrong');
-                buttonElement.querySelector('span').classList.replace('bg-slate-100', 'bg-white/20');
-                buttonElement.querySelector('span').classList.replace('text-slate-500', 'text-white');
-                
-                // Highlight correct answer
-                const correctBtn = allButtons[currentQ.correctAnswer];
-                correctBtn.classList.add('border-green-500', 'bg-green-50');
-                correctBtn.querySelector('span').classList.replace('bg-slate-100', 'bg-green-200');
-                correctBtn.querySelector('span').classList.replace('text-slate-500', 'text-green-800');
-                
-                feedbackStatusEl.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600 mr-2"></i> Incorrect';
-                feedbackStatusEl.className = "font-bold mb-1 text-red-700";
-                feedbackContainerEl.className = "mt-6 p-4 rounded-lg border bg-red-50 border-red-200 text-sm animation-fadeIn";
+                missedQuizList.push(q);
+                btnEl.className = 'w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-50 dark:bg-red-950/50 text-sm font-bold text-red-900 dark:text-red-200 flex items-start gap-3';
+                allBtns[q.answer].className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 text-sm font-bold text-emerald-900 dark:text-emerald-200 flex items-start gap-3';
+                fb.className = 'mt-6 p-4 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-sm';
+                fbTitle.className = 'font-bold text-red-700 dark:text-red-300 mb-1';
+                fbTitle.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1.5"></i>Not quite';
             }
-            
-            // Show Explanation
-            feedbackExplanationEl.innerHTML = `<strong>Why?</strong> ${currentQ.explanation}`;
-            feedbackContainerEl.classList.remove('hidden');
-            
-            // Set Next Button text
-            if (currentQuestionIndex === currentQuizQuestions.length - 1) {
-                nextBtnEl.innerHTML = 'Finish Exam <i class="fa-solid fa-flag-checkered ml-2"></i>';
-            } else {
-                nextBtnEl.innerHTML = 'Next Question <i class="fa-solid fa-arrow-right ml-2"></i>';
-            }
-            nextBtnEl.classList.remove('hidden');
+
+            fbBody.textContent = q.explanation;
+            fb.classList.remove('hidden');
+            document.getElementById('q-live-score').textContent = `Score: ${qScore}`;
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.innerHTML = qIndex === currentQuizList.length - 1
+                ? 'See Results <i class="fa-solid fa-flag-checkered ml-2"></i>'
+                : 'Next Question <i class="fa-solid fa-arrow-right ml-2"></i>';
+            nextBtn.classList.remove('hidden');
         }
 
-        function nextQuestion() {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < currentQuizQuestions.length) {
-                loadQuestion();
+        function nextQuizQuestion() {
+            qIndex++;
+            if (qIndex < currentQuizList.length) {
+                renderQuizQuestion();
             } else {
-                showResults();
+                showQuizResults();
             }
         }
 
-        function showResults() {
-            quizContainer.classList.add('hidden');
-            resultContainer.classList.remove('hidden');
-            
-            // Set 100% progress
-            progressBarEl.style.width = '100%';
-            
-            document.getElementById('final-score').textContent = score;
-            
-            const iconEl = document.getElementById('score-icon');
-            const messageEl = document.getElementById('score-message');
-            
-            if (score >= 9) {
-                iconEl.innerHTML = '<i class="fa-solid fa-trophy text-yellow-400"></i>';
-                messageEl.innerHTML = "<strong>Outstanding!</strong> You've mastered the Three S's, the nuances of interdependence, and the systemic levels. You are ready for the professor's exam.";
-            } else if (score >= 7) {
-                iconEl.innerHTML = '<i class="fa-solid fa-medal text-slate-300"></i>';
-                messageEl.innerHTML = "<strong>Solid performance.</strong> You know the core concepts well, but make sure to review the specific traps (like Interdependence vs Peace).";
-            } else if (score >= 5) {
-                iconEl.innerHTML = '<i class="fa-solid fa-thumbs-up text-blue-400"></i>';
-                messageEl.innerHTML = "<strong>Good effort.</strong> Review the exact definitions from the 'Study Notes' tab, especially the Realist logic chain.";
+        function showQuizResults() {
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('res-score').textContent = qScore;
+            document.getElementById('res-total').textContent = currentQuizList.length;
+
+            const ratio = qScore / currentQuizList.length;
+            const icon = document.getElementById('res-icon');
+            const msg = document.getElementById('res-msg');
+
+            if (ratio >= 0.85) {
+                icon.innerHTML = '<i class="fa-solid fa-trophy text-amber-400"></i>';
+                msg.textContent = 'Exam-ready performance! Your grasp of the definitions and traps is super sharp.';
+            } else if (ratio >= 0.65) {
+                icon.innerHTML = '<i class="fa-solid fa-medal text-brand-500"></i>';
+                msg.textContent = 'Solid foundation! Retry the missed questions below to lock in the remaining details.';
             } else {
-                iconEl.innerHTML = '<i class="fa-solid fa-book-open text-danger"></i>';
-                messageEl.innerHTML = "<strong>Needs Review.</strong> Don't panic! Head over to the 'Study Notes' tab and read through the Professor's Exam Guidelines again.";
+                icon.innerHTML = '<i class="fa-solid fa-book-open-reader text-rose-500"></i>';
+                msg.textContent = 'Good warmup! Review the Priority Study Sheets and retry the missed questions.';
+            }
+
+            const retryBtn = document.getElementById('btn-retry-missed');
+            if (missedQuizList.length > 0) {
+                document.getElementById('missed-count').textContent = missedQuizList.length;
+                retryBtn.classList.remove('hidden');
+            } else {
+                retryBtn.classList.add('hidden');
             }
         }
 
-        function resetQuiz(restart = false) {
-            if(restart) {
-                startQuiz();
-            } else {
-                // Switch back to notes tab
-                switchTab('courses');
-                // Reset UI state for next time they open the quiz tab
-                introScreen.classList.remove('hidden');
-                resultContainer.classList.add('hidden');
-                quizContainer.classList.add('hidden');
-            }
+        function retryMissedQuestions() {
+            startQuiz(missedQuizList);
         }
+
+        function exitQuiz() {
+            document.getElementById('quiz-arena').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-setup').classList.remove('hidden');
+        }
+
+        /* ==============================================================
+           8. OPEN QUESTIONS & MINI CASES RENDERER
+           ============================================================== */
+        function renderOpenQuestions() {
+            const container = document.getElementById('open-questions-container');
+            container.innerHTML = '';
+
+            openQuestions.forEach((item, index) => {
+                const isMastered = masteredOpen.has(item.id);
+                const card = document.createElement('article');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4';
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                            ${item.badge}
+                        </span>
+                        <button onclick="toggleOpenMastered('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${isMastered ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-emerald-600'}">
+                            <i class="fa-solid ${isMastered ? 'fa-circle-check' : 'fa-regular fa-circle'}"></i>
+                            ${isMastered ? 'Mastered' : 'Mark Mastered'}
+                        </button>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${index + 1}. ${item.title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">${item.prompt}</p>
+                    </div>
+
+                    <!-- Student Draft Area -->
+                    <div>
+                        <textarea rows="3" placeholder="Draft your answer or bullet points in English here..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 transition"></textarea>
+                    </div>
+
+                    <!-- Keywords Checklist -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-400 uppercase mr-1">Key terms to hit:</span>
+                        ${item.keywords.map(kw => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${kw}</span>`).join('')}
+                    </div>
+
+                    <!-- Reveal Model Answer Toggle -->
+                    <div>
+                        <button onclick="toggleModelAnswer('${item.id}')" id="btn-reveal-${item.id}" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Show Model Answer
+                        </button>
+                        <div id="model-${item.id}" class="hidden mt-4 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">
+                                <i class="fa-solid fa-check-double mr-1"></i> Exam-Ready Model Answer
+                            </p>
+                            <p>${item.modelAnswer}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleModelAnswer(id) {
+            const box = document.getElementById(`model-${id}`);
+            const btn = document.getElementById(`btn-reveal-${id}`);
+            const isHidden = box.classList.toggle('hidden');
+            btn.innerHTML = isHidden
+                ? '<i class="fa-solid fa-eye"></i> Show Model Answer'
+                : '<i class="fa-solid fa-eye-slash"></i> Hide Model Answer';
+        }
+
+        function toggleOpenMastered(id) {
+            if (masteredOpen.has(id)) masteredOpen.delete(id);
+            else masteredOpen.add(id);
+            saveProgress();
+            renderOpenQuestions();
+        }
+
+        /* ==============================================================
+           9. INITIALIZE APP
+           ============================================================== */
+        initTheme();
+        renderSheets();
+        renderOpenQuestions();
+        updateHeaderProgress();
     </script>
 </body>
 </html>
